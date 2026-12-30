@@ -13,3 +13,16 @@ export const OptionalUpperCase = () =>
   Transform(({ value }: { value: unknown }) =>
     typeof value === 'string' ? value.trim().toUpperCase() || null : value,
   );
+
+/** Trims; an empty string becomes null so that optional fields can be cleared. */
+export const OptionalText = () =>
+  Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? value.trim() || null : value,
+  );
+
+export const stripPhoneFormatting = (value: string): string => value.replace(/[\s\-().]/g, '');
+
+export const NormalizePhone = () =>
+  Transform(({ value }: { value: unknown }) =>
+    typeof value === 'string' ? stripPhoneFormatting(value) || null : value,
+  );

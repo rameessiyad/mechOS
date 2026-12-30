@@ -19,7 +19,7 @@ function RecordTable<T extends { id: string }>({ columns, rows }: { columns: Col
       <TableHeader>
         <TableRow>
           {columns.map((column) => (
-            <TableHead key={column.header} className="text-xs text-muted-foreground uppercase">{column.header}</TableHead>
+            <TableHead key={column.header}>{column.header}</TableHead>
           ))}
         </TableRow>
       </TableHeader>

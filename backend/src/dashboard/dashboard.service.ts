@@ -85,6 +85,16 @@ export class DashboardService {
           take: limit,
           select: { id: true, name: true, createdAt: true },
         },
+        customers: {
+          orderBy: { createdAt: 'desc' },
+          take: limit,
+          select: { id: true, name: true, customerCode: true, createdAt: true },
+        },
+        vehicles: {
+          orderBy: { createdAt: 'desc' },
+          take: limit,
+          select: { id: true, registrationNumber: true, createdAt: true },
+        },
       },
     });
 
@@ -95,6 +105,24 @@ export class DashboardService {
       detail: user.name,
       occurredAt: user.createdAt.toISOString(),
     }));
+    for (const customer of workshop.customers) {
+      items.push({
+        id: `customer-${customer.id}`,
+        type: 'CUSTOMER_ADDED',
+        title: 'Customer added',
+        detail: `${customer.name} (${customer.customerCode})`,
+        occurredAt: customer.createdAt.toISOString(),
+      });
+    }
+    for (const vehicle of workshop.vehicles) {
+      items.push({
+        id: `vehicle-${vehicle.id}`,
+        type: 'VEHICLE_ADDED',
+        title: 'Vehicle registered',
+        detail: vehicle.registrationNumber,
+        occurredAt: vehicle.createdAt.toISOString(),
+      });
+    }
     items.push({
       id: `workshop-created-${workshop.id}`,
       type: 'WORKSHOP_CREATED',

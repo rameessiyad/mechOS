@@ -1,0 +1,68 @@
+import { Search, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useDebouncedCallback } from '@/hooks/use-debounced-callback';
+import type { ListParams } from '@/hooks/use-list-params';
+
+export interface FilterDefinition {
+  key: string;
+  label: string;
+  allLabel: string;
+  options: { value: string; label: string }[];
+}
+
+function SearchBox({ value, onSearch, placeholder }: { value: string; onSearch: (value: string) => void; placeholder: string }) {
+  const [text, setText] = useState(value);
+  const debounced = useDebouncedCallback(onSearch);
+
+  // Follow the URL when it changes from outside, e.g. "Clear filters" or the back button.
+  useEffect(() => {
+    setText((current) => (current.trim() === value ? current : value));
+  }, [value]);
+
+  return (
+    <div className="relative min-w-56 flex-1">
+      <Search aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input
+        type="search"
+        aria-label={placeholder}
+        placeholder={placeholder}
+        maxLength={100}
+        className="pl-9"
+        value={text}
+        onChange={(event) => {
+          setText(event.target.value);
+          debounced(event.target.value.trim());
+        }}
+      />
+    </div>
+  );
+}
+
+export function ListToolbar({ params, searchPlaceholder, filters }: { params: ListParams; searchPlaceholder: string; filters: FilterDefinition[] }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2 border-b p-3">
+      <SearchBox value={params.get('search') ?? ''} onSearch={(search) => params.set({ search })} placeholder={searchPlaceholder} />
+      {filters.map((filter) => (
+        <Select key={filter.key} value={params.get(filter.key) ?? 'all'} onValueChange={(value) => params.set({ [filter.key]: value === 'all' ? undefined : value })}>
+          <SelectTrigger aria-label={filter.label} className="min-w-36 flex-1 sm:flex-none">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">{filter.allLabel}</SelectItem>
+            {filter.options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      ))}
+      {params.hasFilters && (
+        <Button variant="ghost" onClick={params.clear}>
+          <X /> Clear
+        </Button>
+      )}
+    </div>
+  );
+}

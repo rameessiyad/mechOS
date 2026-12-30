@@ -3,12 +3,14 @@ import { env } from '@/config/env';
 export class ApiError extends Error {
   readonly status: number;
   readonly details: string[];
+  readonly data: unknown;
 
-  constructor(status: number, message: string, details: string[] = []) {
+  constructor(status: number, message: string, details: string[] = [], data?: unknown) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.details = details;
+    this.data = data;
   }
 }
 
@@ -57,11 +59,12 @@ async function parse<T>(response: Response): Promise<T> {
   const payload: unknown =
     response.status === 204 ? undefined : await response.json().catch(() => undefined);
   if (!response.ok) {
-    const error = payload as { message?: string; errors?: string[] } | undefined;
+    const error = payload as { message?: string; errors?: string[]; data?: unknown } | undefined;
     throw new ApiError(
       response.status,
       error?.message ?? 'The server is unavailable. Please try again.',
       error?.errors,
+      error?.data,
     );
   }
   return payload as T;

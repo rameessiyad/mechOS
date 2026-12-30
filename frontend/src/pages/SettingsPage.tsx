@@ -1,5 +1,6 @@
-import { Building2, Palette, UserRound } from 'lucide-react';
+import { Building2, Palette, Settings, UserRound } from 'lucide-react';
 import { useSearchParams } from 'react-router';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { AccountSettings } from '@/features/account/AccountSettings';
 import { AppearanceSettings } from '@/features/theme/AppearanceSettings';
@@ -21,10 +22,7 @@ export function SettingsPage() {
 
   return (
     <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6">
-      <header>
-        <h1 className="text-2xl font-semibold">Settings</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">Workshop profile, your account and appearance.</p>
-      </header>
+      <PageHeader icon={Settings} title="Settings" description="Workshop profile, your account and appearance." />
       <Tabs
         orientation={isMobile ? 'horizontal' : 'vertical'}
         value={tab}

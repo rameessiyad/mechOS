@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { Alert } from '@/components/feedback/States';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 import { useLogout } from '@/features/auth/session';
@@ -9,6 +9,7 @@ const sidebarWasCollapsed = () => document.cookie.includes('sidebar_state=false'
 
 export function AppLayout() {
   const logout = useLogout();
+  const { pathname } = useLocation();
 
   return (
     <SidebarProvider defaultOpen={!sidebarWasCollapsed()}>
@@ -21,7 +22,10 @@ export function AppLayout() {
               <Alert tone="error">You are still signed in. Log out failed because the server could not be reached.</Alert>
             </div>
           )}
-          <Outlet />
+          {/* Keyed by path so each page eases in; query-string changes do not remount. */}
+          <div key={pathname} className="animate-in duration-300 fade-in-0 slide-in-from-bottom-1">
+            <Outlet />
+          </div>
         </div>
       </SidebarInset>
     </SidebarProvider>

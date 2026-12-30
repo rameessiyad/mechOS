@@ -1,7 +1,7 @@
 import { Bell, ChevronDown, LogOut, Settings } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Breadcrumb, BreadcrumbItem, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -29,7 +29,10 @@ export const initials = (name: string) =>
 export function TopNav({ onLogout, loggingOut }: { onLogout: () => void; loggingOut: boolean }) {
   const { pathname } = useLocation();
   const user = useCurrentUser();
-  const title = NAV_ITEMS.find((item) => pathname.startsWith(item.path))?.title ?? 'Not found';
+  const section = NAV_ITEMS.find((item) => pathname === item.path || pathname.startsWith(`${item.path}/`));
+  const title = section?.title ?? 'Not found';
+  const rest = section ? pathname.slice(section.path.length + 1) : '';
+  const leaf = rest === 'new' ? 'New' : rest.endsWith('/edit') ? 'Edit' : rest ? 'Details' : null;
 
   return (
     <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur sm:px-5">
@@ -39,8 +42,18 @@ export function TopNav({ onLogout, loggingOut }: { onLogout: () => void; logging
         <BreadcrumbList className="flex-nowrap">
           <BreadcrumbItem className="hidden sm:inline-flex">MechOS</BreadcrumbItem>
           <BreadcrumbSeparator className="hidden sm:block" />
+          {leaf && section && (
+            <>
+              <BreadcrumbItem>
+                <BreadcrumbLink asChild>
+                  <Link to={section.path}>{title}</Link>
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+            </>
+          )}
           <BreadcrumbItem className="min-w-0">
-            <BreadcrumbPage className="truncate font-medium">{title}</BreadcrumbPage>
+            <BreadcrumbPage className="truncate font-medium">{leaf ?? title}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>

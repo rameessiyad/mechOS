@@ -38,8 +38,8 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Front desk',
     items: [
-      { title: 'Customers', path: '/customers', icon: Users, summary: 'Customer profiles, contact details and service history.' },
-      { title: 'Vehicles', path: '/vehicles', icon: Car, summary: 'Cars and bikes, registration details and their owners.' },
+      { title: 'Customers', path: '/customers', icon: Users },
+      { title: 'Vehicles', path: '/vehicles', icon: Car },
       { title: 'Appointments', path: '/appointments', icon: CalendarDays, summary: 'Service bookings and the workshop calendar.' },
     ],
   },

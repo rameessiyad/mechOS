@@ -2,7 +2,7 @@
 
 Workshop management system for car and bike workshops.
 
-**Phase 01** provides the foundation: authentication, database, application layout and light and dark themes. **Phase 02** adds the data-driven dashboard and completes workshop settings. Business modules (customers, job cards, inventory, billing and so on) are navigation placeholders for later phases.
+**Phase 01** provides the foundation: authentication, database, application layout and light and dark themes. **Phase 02** adds the data-driven dashboard and completes workshop settings. **Phase 03** adds customer and vehicle management. The other business modules (appointments, job cards, inventory, billing and so on) are navigation placeholders for later phases.
 
 ## Stack
 
@@ -25,6 +25,8 @@ backend/
     users/             own profile and password
     workshop/          workshop profile
     dashboard/         summary, revenue, activity, appointments, job cards
+    customers/         customer records, search, activity
+    vehicles/          vehicle records, search, service history hook
     health/            database health check
     common/            guards, decorators, error filter, validation
     config/            environment validation
@@ -141,6 +143,18 @@ All routes are under `/api/v1`.
 | GET | `/dashboard/activity?limit=1..20` | signed in |
 | GET | `/dashboard/upcoming-appointments?limit=1..20` | signed in |
 | GET | `/dashboard/recent-job-cards?limit=1..20` | signed in |
+
+| GET | `/customers`, `/customers/:id`, `/customers/:id/activity` | signed in |
+| POST, PUT | `/customers`, `/customers/:id` | owner, admin, service advisor |
+| PATCH | `/customers/:id/status` | owner, admin, service advisor |
+| DELETE | `/customers/:id` | owner, admin (only without vehicles) |
+| GET | `/vehicles`, `/vehicles/:id`, `/vehicles/:id/service-history` | signed in |
+| POST, PUT | `/vehicles`, `/vehicles/:id` | owner, admin, service advisor |
+| PATCH | `/vehicles/:id/status` | owner, admin, service advisor |
+
+List routes accept `page`, `pageSize` (up to 100), `search`, `status`, `sortBy` and `sortOrder`. Vehicles also accept `category`, `fuelType` and `customerId`.
+
+The database needs the `pg_trgm` extension (available on Neon); the migration enables it.
 
 ## Dashboard data
 

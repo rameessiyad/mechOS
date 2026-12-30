@@ -34,7 +34,10 @@ model Workshop {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  users User[]
+  users     User[]
+  customers Customer[]
+  vehicles  Vehicle[]
+  counters  Counter[]
 
   @@map("workshops")
 }
@@ -72,4 +75,111 @@ model RefreshToken {
   @@index([userId])
   @@index([expiresAt])
   @@map("refresh_tokens")
+}
+
+enum CustomerType {
+  INDIVIDUAL
+  BUSINESS
+}
+
+enum VehicleCategory {
+  CAR
+  BIKE
+}
+
+enum FuelType {
+  PETROL
+  DIESEL
+  CNG
+  LPG
+  ELECTRIC
+  HYBRID
+  OTHER
+}
+
+enum TransmissionType {
+  MANUAL
+  AUTOMATIC
+  AMT
+  CVT
+  DCT
+  OTHER
+}
+
+/// Gap-free running numbers for human readable codes.
+model Counter {
+  workshopId String @map("workshop_id") @db.Uuid
+  key        String @db.VarChar(30)
+  value      Int    @default(0)
+
+  workshop Workshop @relation(fields: [workshopId], references: [id], onDelete: Cascade)
+
+  @@id([workshopId, key])
+  @@map("counters")
+}
+
+model Customer {
+  id             String       @id @default(uuid()) @db.Uuid
+  workshopId     String       @map("workshop_id") @db.Uuid
+  customerCode   String       @map("customer_code") @db.VarChar(20)
+  name           String       @db.VarChar(120)
+  /// Digits with an optional leading +, so that search ignores formatting.
+  phone          String       @db.VarChar(20)
+  alternatePhone String?      @map("alternate_phone") @db.VarChar(20)
+  email          String?      @db.VarChar(254)
+  address        String?      @db.VarChar(300)
+  city           String?      @db.VarChar(80)
+  state          String?      @db.VarChar(80)
+  pincode        String?      @db.VarChar(10)
+  customerType   CustomerType @default(INDIVIDUAL) @map("customer_type")
+  gstNumber      String?      @map("gst_number") @db.VarChar(15)
+  notes          String?      @db.VarChar(1000)
+  isActive       Boolean      @default(true) @map("is_active")
+  createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  workshop Workshop  @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  vehicles Vehicle[]
+
+  @@unique([workshopId, customerCode])
+  @@index([workshopId, createdAt])
+  @@index([workshopId, phone])
+  @@index([workshopId, email])
+  @@index([name(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@map("customers")
+}
+
+model Vehicle {
+  id                           String            @id @default(uuid()) @db.Uuid
+  workshopId                   String            @map("workshop_id") @db.Uuid
+  customerId                   String            @map("customer_id") @db.Uuid
+  registrationNumber           String            @map("registration_number") @db.VarChar(20)
+  /// Upper case, letters and digits only. Used for uniqueness and search.
+  normalizedRegistrationNumber String            @map("normalized_registration_number") @db.VarChar(20)
+  category                     VehicleCategory
+  brand                        String?           @db.VarChar(60)
+  model                        String?           @db.VarChar(60)
+  variant                      String?           @db.VarChar(60)
+  manufacturingYear            Int?              @map("manufacturing_year") @db.SmallInt
+  fuelType                     FuelType?         @map("fuel_type")
+  chassisNumber                String?           @map("chassis_number") @db.VarChar(30)
+  engineNumber                 String?           @map("engine_number") @db.VarChar(30)
+  transmissionType             TransmissionType? @map("transmission_type")
+  odometerReading              Int?              @map("odometer_reading")
+  color                        String?           @db.VarChar(40)
+  registrationDate             DateTime?         @map("registration_date") @db.Date
+  notes                        String?           @db.VarChar(1000)
+  isActive                     Boolean           @default(true) @map("is_active")
+  createdAt                    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  workshop Workshop @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  /// Restrict: a customer with vehicles can never be hard deleted.
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+
+  @@unique([workshopId, normalizedRegistrationNumber])
+  @@index([customerId])
+  @@index([workshopId, createdAt])
+  @@index([normalizedRegistrationNumber(ops: raw("gin_trgm_ops"))], type: Gin)
+  @@map("vehicles")
 }

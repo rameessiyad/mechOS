@@ -19,7 +19,7 @@ interface CardDefinition {
 const CARDS: CardDefinition[] = [
   { label: "Today's appointments", icon: CalendarDays, metric: (s) => s.todaysAppointments, unavailable: 'Appointments module coming soon', caption: () => 'Booked for today' },
   { label: 'Active job cards', icon: ClipboardList, metric: (s) => s.activeJobCards, unavailable: 'Job cards module coming soon', caption: () => 'Open right now' },
-  { label: 'Vehicles under service', icon: Car, metric: (s) => s.vehiclesUnderService, unavailable: 'Vehicles module coming soon', caption: () => 'Currently in the workshop' },
+  { label: 'Vehicles under service', icon: Car, metric: (s) => s.vehiclesUnderService, unavailable: 'Needs job cards, coming soon', caption: () => 'Currently in the workshop' },
   { label: "Today's revenue", icon: IndianRupee, metric: (s) => s.todaysRevenuePaise, money: true, unavailable: 'Payments module coming soon', caption: () => 'Payments received today' },
   {
     label: 'Pending payments',

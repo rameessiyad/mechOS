@@ -1,4 +1,4 @@
-import { Building2, History, PencilLine, UserRoundPlus, type LucideIcon } from 'lucide-react';
+import { Building2, CarFront, Contact, History, PencilLine, UserRoundPlus, type LucideIcon } from 'lucide-react';
 import { EmptyState } from '@/components/feedback/States';
 import { formatDateTime } from '@/lib/format';
 import { useActivity } from './api';
@@ -9,6 +9,8 @@ const ICONS: Record<ActivityItem['type'], LucideIcon> = {
   WORKSHOP_CREATED: Building2,
   WORKSHOP_UPDATED: PencilLine,
   USER_ADDED: UserRoundPlus,
+  CUSTOMER_ADDED: Contact,
+  VEHICLE_ADDED: CarFront,
 };
 
 export function ActivityFeed({ className }: { className?: string }) {

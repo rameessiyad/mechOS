@@ -30,6 +30,8 @@
   --ring: #0284c7;
   --highlight: #0891b2;
   --chart-1: #0891b2;
+  --field: #ffffff;
+  --warning: #92580a;
   --grid: rgb(15 27 45 / 0.055);
   --shadow-card: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -16px rgb(15 27 45 / 0.18);
   --sidebar: #ffffff;
@@ -65,6 +67,8 @@
   --ring: #22c3e0;
   --highlight: #22d3ee;
   --chart-1: #1fa9c4;
+  --field: #121b2d;
+  --warning: #e9b44c;
   --grid: rgb(148 180 220 / 0.06);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -20px rgb(0 0 0 / 0.8);
   --sidebar: #0b1220;
@@ -105,6 +109,8 @@
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
   --color-chart-1: var(--chart-1);
+  --color-field: var(--field);
+  --color-warning: var(--warning);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -125,6 +131,12 @@
   }
   h1, h2, h3 {
     @apply font-display tracking-tight;
+  }
+  body {
+    font-feature-settings: "cv11", "ss01";
+  }
+  input[type="date"] {
+    color-scheme: inherit;
   }
   button:not(:disabled), [role="menuitem"] {
     cursor: pointer;

@@ -53,7 +53,7 @@ export interface JobCardItem {
 
 export interface ActivityItem {
   id: string;
-  type: 'WORKSHOP_CREATED' | 'WORKSHOP_UPDATED' | 'USER_ADDED';
+  type: 'WORKSHOP_CREATED' | 'WORKSHOP_UPDATED' | 'USER_ADDED' | 'CUSTOMER_ADDED' | 'VEHICLE_ADDED';
   title: string;
   detail: string;
   occurredAt: string;
