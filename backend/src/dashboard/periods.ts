@@ -1,17 +1,8 @@
 import type { DailyReceipts, RevenuePoint, RevenueRange } from './dashboard.types.js';
 
-const PERIOD_COUNT: Record<RevenueRange, number> = { daily: 14, weekly: 8, monthly: 12 };
+export { localDate } from '../common/dates.js';
 
-/** The calendar date (YYYY-MM-DD) it currently is in the given time zone. */
-export function localDate(instant: Date, timeZone: string): string {
-  // The en-CA locale formats dates as YYYY-MM-DD.
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(instant);
-}
+const PERIOD_COUNT: Record<RevenueRange, number> = { daily: 14, weekly: 8, monthly: 12 };
 
 // Calendar arithmetic is done in UTC so that no daylight-saving shift can move a date.
 const utc = (year: number, month: number, day: number) => new Date(Date.UTC(year, month, day));

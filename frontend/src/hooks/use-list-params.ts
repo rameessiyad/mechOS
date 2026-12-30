@@ -41,8 +41,12 @@ export function useListParams(defaults: { sortBy: string; sortOrder: SortOrder }
     set,
     toggleSort: (key: string) =>
       set({ sortBy: key, sortOrder: sortBy === key && sortOrder === 'asc' ? 'desc' : 'asc' }),
-    clear: () => setParams({}, { replace: true }),
-    hasFilters: [...params.keys()].some((key) => !['page', 'sortBy', 'sortOrder'].includes(key)),
+    // `view` chooses how records are shown, so it is neither a filter nor cleared with them.
+    clear: () => {
+      const view = params.get('view');
+      setParams(view ? { view } : {}, { replace: true });
+    },
+    hasFilters: [...params.keys()].some((key) => !['page', 'sortBy', 'sortOrder', 'view'].includes(key)),
     queryString: query.toString(),
   };
 }

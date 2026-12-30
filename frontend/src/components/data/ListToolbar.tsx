@@ -41,7 +41,15 @@ function SearchBox({ value, onSearch, placeholder }: { value: string; onSearch: 
   );
 }
 
-export function ListToolbar({ params, searchPlaceholder, filters }: { params: ListParams; searchPlaceholder: string; filters: FilterDefinition[] }) {
+interface ToolbarProps {
+  params: ListParams;
+  searchPlaceholder: string;
+  filters: FilterDefinition[];
+  /** Adds a from/to date range, stored as `from` and `to`. */
+  dateRange?: string;
+}
+
+export function ListToolbar({ params, searchPlaceholder, filters, dateRange }: ToolbarProps) {
   return (
     <div className="flex flex-wrap items-center gap-2 border-b p-3">
       <SearchBox value={params.get('search') ?? ''} onSearch={(search) => params.set({ search })} placeholder={searchPlaceholder} />
@@ -58,6 +66,13 @@ export function ListToolbar({ params, searchPlaceholder, filters }: { params: Li
           </SelectContent>
         </Select>
       ))}
+      {dateRange &&
+        (['from', 'to'] as const).map((key) => (
+          <label key={key} className="flex flex-1 items-center gap-2 text-sm text-muted-foreground sm:flex-none">
+            {key === 'from' ? 'From' : 'To'}
+            <Input type="date" aria-label={`${dateRange} ${key}`} className="w-full sm:w-40" value={params.get(key) ?? ''} onChange={(event) => params.set({ [key]: event.target.value || undefined })} />
+          </label>
+        ))}
       {params.hasFilters && (
         <Button variant="ghost" onClick={params.clear}>
           <X /> Clear

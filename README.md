@@ -2,7 +2,7 @@
 
 Workshop management system for car and bike workshops.
 
-**Phase 01** provides the foundation: authentication, database, application layout and light and dark themes. **Phase 02** adds the data-driven dashboard and completes workshop settings. **Phase 03** adds customer and vehicle management. The other business modules (appointments, job cards, inventory, billing and so on) are navigation placeholders for later phases.
+**Phase 01** provides the foundation: authentication, database, application layout and light and dark themes. **Phase 02** adds the data-driven dashboard and completes workshop settings. **Phase 03** adds customer and vehicle management. **Phase 04** adds appointments, vehicle check-in and job cards. The other business modules (estimates, inventory, billing and so on) are navigation placeholders for later phases.
 
 ## Stack
 
@@ -20,20 +20,23 @@ Requires Node.js 22.12+ or 24+.
 backend/
   prisma/              schema.prisma and migrations
   prisma.config.ts     Prisma CLI configuration
+  scripts/             one-off administration scripts
   src/
     auth/              setup, login, refresh, logout, tokens, password hashing
     users/             own profile and password
     workshop/          workshop profile
     dashboard/         summary, revenue, activity, appointments, job cards
     customers/         customer records, search, activity
-    vehicles/          vehicle records, search, service history hook
+    vehicles/          vehicle records, search, service history
+    appointments/      bookings and calendar
+    job-cards/         check-in, job cards, inspection template, status workflow
     health/            database health check
     common/            guards, decorators, error filter, validation
     config/            environment validation
     prisma/            database service
 frontend/
   src/
-    features/          auth, theme, workshop, account, dashboard
+    features/          auth, theme, workshop, account, dashboard, customers, vehicles, appointments, job cards
     layouts/           app shell (sidebar, top bar) and sign-in layout
     pages/             route components
     components/        ui (shadcn), forms, feedback states, brand
@@ -143,7 +146,6 @@ All routes are under `/api/v1`.
 | GET | `/dashboard/activity?limit=1..20` | signed in |
 | GET | `/dashboard/upcoming-appointments?limit=1..20` | signed in |
 | GET | `/dashboard/recent-job-cards?limit=1..20` | signed in |
-
 | GET | `/customers`, `/customers/:id`, `/customers/:id/activity` | signed in |
 | POST, PUT | `/customers`, `/customers/:id` | owner, admin, service advisor |
 | PATCH | `/customers/:id/status` | owner, admin, service advisor |
@@ -151,14 +153,41 @@ All routes are under `/api/v1`.
 | GET | `/vehicles`, `/vehicles/:id`, `/vehicles/:id/service-history` | signed in |
 | POST, PUT | `/vehicles`, `/vehicles/:id` | owner, admin, service advisor |
 | PATCH | `/vehicles/:id/status` | owner, admin, service advisor |
+| GET | `/staff?type=advisor\|mechanic` | signed in |
+| GET | `/appointments`, `/appointments/calendar?from&to`, `/appointments/:id` | signed in |
+| POST, PUT | `/appointments`, `/appointments/:id` | owner, admin, service advisor |
+| PATCH | `/appointments/:id/status` | owner, admin, service advisor |
+| GET | `/job-cards`, `/job-cards/board`, `/job-cards/:id` | signed in |
+| GET | `/job-cards/inspection-template?category=CAR\|BIKE` | signed in |
+| POST | `/job-cards/check-in` | owner, admin, service advisor |
+| PATCH | `/job-cards/:id`, `/job-cards/:id/status` | owner, admin, service advisor |
+| PUT | `/job-cards/:id/complaints`, `/inspection`, `/accessories`, `/mechanics` | owner, admin, service advisor |
 
-List routes accept `page`, `pageSize` (up to 100), `search`, `status`, `sortBy` and `sortOrder`. Vehicles also accept `category`, `fuelType` and `customerId`.
+List routes accept `page`, `pageSize` (up to 100), `search`, `status`, `sortBy` and `sortOrder`. Vehicles also accept `category`, `fuelType` and `customerId`; appointments accept `serviceCategory`, `from` and `to`; job cards accept `mechanicId`, `from` and `to`.
 
 The database needs the `pg_trgm` extension (available on Neon); the migration enables it.
 
+## Appointments and job cards
+
+1. **Book** under Appointments. A vehicle is optional at this stage.
+2. **Check in** from the booking, or from Job Cards for a walk-in. This records the odometer, condition, complaints, checklist and items received, and opens a job card (`JC-000001`). A vehicle can have only one unfinished job card.
+3. **Work the job**: assign mechanics and move it through its statuses. A job on hold resumes where it stopped. Completed and cancelled job cards are read only.
+4. **Print** an A4 sheet for the customer to sign. Internal notes are never printed.
+
+Inspection items are defined in `backend/src/job-cards/inspection-template.ts`.
+
+## Mechanics and advisors
+
+Until staff management exists, add records from the command line. They can be assigned to jobs but cannot sign in.
+
+```sh
+cd backend
+npm run staff:add -- "Name" name@example.com MECHANIC          # or SERVICE_ADVISOR
+```
+
 ## Dashboard data
 
-No appointment, job card or payment tables exist yet, so those figures are zero and marked `available: false`. Each later module supplies its data by implementing its method in `backend/src/dashboard/dashboard-data.source.ts`, filtered by workshop. Money is returned as integer paise. Revenue counts received payments only.
+Appointment and job card figures are live. Payment tables do not exist yet, so revenue and pending payments are zero and marked `available: false`. The payments module supplies them through `backend/src/dashboard/dashboard-data.source.ts`. Money is returned as integer paise. Revenue counts received payments only.
 
 ## Production notes
 
@@ -166,8 +195,9 @@ Run `npm run build` in each app, start the API with `npm start`, and serve `fron
 
 ## Not yet included
 
-- Business modules, so dashboard business figures stay at zero until they exist
-- Staff account management (only the owner account can be created)
+- Estimates, inventory, purchases, invoicing, payments and GST
+- Vehicle photographs (there is no file storage yet)
+- Staff account management (only the owner account can sign in)
 - Forgotten-password recovery
 - Notifications
 - Automated test suite

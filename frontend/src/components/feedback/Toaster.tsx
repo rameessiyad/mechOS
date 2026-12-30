@@ -7,7 +7,7 @@ export function Toaster() {
   const toasts = useSyncExternalStore(toastStore.subscribe, toastStore.getSnapshot);
 
   return (
-    <div aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 left-4 z-[60] flex flex-col items-end gap-2">
+    <div aria-live="polite" className="pointer-events-none fixed right-4 bottom-4 left-4 z-[60] flex flex-col items-end gap-2 print:hidden">
       {toasts.map((item) => {
         const Icon = item.tone === 'error' ? AlertTriangle : CheckCircle2;
         return (

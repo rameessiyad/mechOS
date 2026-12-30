@@ -1,4 +1,4 @@
-import { Car, Fuel, Gauge, History, Pencil, Power, PowerOff, UserRound, Wrench } from 'lucide-react';
+import { CalendarPlus, Car, ClipboardPlus, Fuel, Gauge, History, Pencil, Power, PowerOff, UserRound, Wrench } from 'lucide-react';
 import { Link, useParams } from 'react-router';
 import { StatusBadge } from '@/components/data/StatusBadge';
 import { ConfirmDialog } from '@/components/feedback/ConfirmDialog';
@@ -34,7 +34,7 @@ function ServiceHistory({ id }: { id: string }) {
       <TableBody>
         {query.data.items.map((record) => (
           <TableRow key={record.id}>
-            <TableCell className="font-medium">{record.jobCardNumber}</TableCell>
+            <TableCell className="font-medium"><Link to={`/job-cards/${record.id}`} className="hover:text-highlight">{record.jobCardNumber}</Link></TableCell>
             <TableCell>{formatDate(record.servicedAt)}</TableCell>
             <TableCell>{formatOdometer(record.odometerReading) ?? '—'}</TableCell>
             <TableCell>{record.summary}</TableCell>
@@ -77,7 +77,13 @@ export function VehicleProfilePage() {
         actions={
           <>
             <Button asChild variant="outline"><Link to={`/customers/${owner.id}`}><UserRound /> Owner profile</Link></Button>
-            {canEdit && <Button asChild><Link to={`/vehicles/${vehicle.id}/edit`}><Pencil /> Edit</Link></Button>}
+            {canEdit && vehicle.isActive && (
+              <>
+                <Button asChild><Link to={`/job-cards/new?vehicleId=${vehicle.id}`}><ClipboardPlus /> Check in</Link></Button>
+                <Button asChild variant="outline"><Link to={`/appointments/new?vehicleId=${vehicle.id}`}><CalendarPlus /> Book</Link></Button>
+              </>
+            )}
+            {canEdit && <Button asChild variant="outline"><Link to={`/vehicles/${vehicle.id}/edit`}><Pencil /> Edit</Link></Button>}
             {canEdit && (vehicle.isActive ? (
               <Button variant="outline" onClick={() => actions.deactivate(vehicle)}><PowerOff /> Deactivate</Button>
             ) : (

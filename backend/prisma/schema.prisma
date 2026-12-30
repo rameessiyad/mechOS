@@ -34,10 +34,12 @@ model Workshop {
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  users     User[]
-  customers Customer[]
-  vehicles  Vehicle[]
-  counters  Counter[]
+  users        User[]
+  customers    Customer[]
+  vehicles     Vehicle[]
+  counters     Counter[]
+  appointments Appointment[]
+  jobCards     JobCard[]
 
   @@map("workshops")
 }
@@ -54,8 +56,13 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  workshop      Workshop       @relation(fields: [workshopId], references: [id], onDelete: Restrict)
-  refreshTokens RefreshToken[]
+  workshop            Workshop                    @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  refreshTokens       RefreshToken[]
+  advisorAppointments Appointment[]               @relation("AppointmentAdvisor")
+  advisorJobCards     JobCard[]                   @relation("JobCardAdvisor")
+  statusChanges       JobCardStatusHistory[]
+  mechanicAssignments JobCardMechanicAssignment[] @relation("AssignedMechanic")
+  assignmentsMade     JobCardMechanicAssignment[] @relation("AssignedBy")
 
   @@index([workshopId])
   @@index([role])
@@ -138,8 +145,10 @@ model Customer {
   createdAt      DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt      DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  workshop Workshop  @relation(fields: [workshopId], references: [id], onDelete: Restrict)
-  vehicles Vehicle[]
+  workshop     Workshop      @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  vehicles     Vehicle[]
+  appointments Appointment[]
+  jobCards     JobCard[]
 
   @@unique([workshopId, customerCode])
   @@index([workshopId, createdAt])
@@ -173,13 +182,215 @@ model Vehicle {
   createdAt                    DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
   updatedAt                    DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
 
-  workshop Workshop @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  workshop     Workshop      @relation(fields: [workshopId], references: [id], onDelete: Restrict)
   /// Restrict: a customer with vehicles can never be hard deleted.
-  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  customer     Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  appointments Appointment[]
+  jobCards     JobCard[]
 
   @@unique([workshopId, normalizedRegistrationNumber])
   @@index([customerId])
   @@index([workshopId, createdAt])
   @@index([normalizedRegistrationNumber(ops: raw("gin_trgm_ops"))], type: Gin)
   @@map("vehicles")
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum ServiceCategory {
+  GENERAL_SERVICE
+  PERIODIC_MAINTENANCE
+  REPAIR
+  BODY_PAINT
+  ELECTRICAL
+  AC_SERVICE
+  TYRE_WHEEL
+  WASHING_DETAILING
+  INSPECTION
+  OTHER
+}
+
+enum JobCardStatus {
+  OPEN
+  INSPECTION
+  WAITING_FOR_APPROVAL
+  APPROVED
+  IN_PROGRESS
+  ON_HOLD
+  QUALITY_CHECK
+  READY_FOR_DELIVERY
+  COMPLETED
+  CANCELLED
+}
+
+enum FuelLevel {
+  EMPTY
+  QUARTER
+  HALF
+  THREE_QUARTERS
+  FULL
+}
+
+enum InspectionResult {
+  GOOD
+  NEEDS_ATTENTION
+  NOT_APPLICABLE
+}
+
+model Appointment {
+  id                String            @id @default(uuid()) @db.Uuid
+  workshopId        String            @map("workshop_id") @db.Uuid
+  appointmentNumber String            @map("appointment_number") @db.VarChar(20)
+  customerId        String            @map("customer_id") @db.Uuid
+  /// Optional when booking; a job card always needs one.
+  vehicleId         String?           @map("vehicle_id") @db.Uuid
+  /// Date and time are wall-clock values in the workshop's time zone.
+  appointmentDate   DateTime          @map("appointment_date") @db.Date
+  appointmentTime   String            @map("appointment_time") @db.Char(5)
+  serviceCategory   ServiceCategory   @map("service_category")
+  description       String?           @db.VarChar(1000)
+  notes             String?           @db.VarChar(1000)
+  assignedAdvisorId String?           @map("assigned_advisor_id") @db.Uuid
+  status            AppointmentStatus @default(SCHEDULED)
+  createdAt         DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  workshop Workshop @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  vehicle  Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  advisor  User?    @relation("AppointmentAdvisor", fields: [assignedAdvisorId], references: [id], onDelete: SetNull)
+  jobCard  JobCard?
+
+  @@unique([workshopId, appointmentNumber])
+  @@index([workshopId, appointmentDate, appointmentTime])
+  @@index([workshopId, status])
+  @@index([customerId])
+  @@index([vehicleId])
+  @@map("appointments")
+}
+
+model JobCard {
+  id                 String        @id @default(uuid()) @db.Uuid
+  workshopId         String        @map("workshop_id") @db.Uuid
+  jobCardNumber      String        @map("job_card_number") @db.VarChar(20)
+  appointmentId      String?       @unique @map("appointment_id") @db.Uuid
+  /// The owner at the time of the visit, kept even if the vehicle later changes hands.
+  customerId         String        @map("customer_id") @db.Uuid
+  vehicleId          String        @map("vehicle_id") @db.Uuid
+  odometerReading    Int           @map("odometer_reading")
+  fuelLevel          FuelLevel?    @map("fuel_level")
+  vehicleCondition   String?       @map("vehicle_condition") @db.VarChar(1000)
+  inspectionNotes    String?       @map("inspection_notes") @db.VarChar(2000)
+  expectedDeliveryAt DateTime?     @map("expected_delivery_at") @db.Timestamptz(3)
+  assignedAdvisorId  String?       @map("assigned_advisor_id") @db.Uuid
+  status             JobCardStatus @default(OPEN)
+  internalNotes      String?       @map("internal_notes") @db.VarChar(2000)
+  customerNotes      String?       @map("customer_notes") @db.VarChar(2000)
+  completedAt        DateTime?     @map("completed_at") @db.Timestamptz(3)
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime      @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  workshop      Workshop                    @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  appointment   Appointment?                @relation(fields: [appointmentId], references: [id], onDelete: Restrict)
+  customer      Customer                    @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  vehicle       Vehicle                     @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  advisor       User?                       @relation("JobCardAdvisor", fields: [assignedAdvisorId], references: [id], onDelete: SetNull)
+  complaints    JobCardComplaint[]
+  inspections   JobCardInspection[]
+  accessories   JobCardAccessory[]
+  statusHistory JobCardStatusHistory[]
+  assignments   JobCardMechanicAssignment[]
+
+  @@unique([workshopId, jobCardNumber])
+  @@index([workshopId, status])
+  @@index([workshopId, createdAt])
+  @@index([workshopId, completedAt])
+  @@index([customerId])
+  @@index([vehicleId])
+  @@map("job_cards")
+}
+
+model JobCardComplaint {
+  id          String   @id @default(uuid()) @db.Uuid
+  jobCardId   String   @map("job_card_id") @db.Uuid
+  position    Int      @default(0)
+  description String   @db.VarChar(500)
+  notes       String?  @db.VarChar(1000)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  jobCard JobCard @relation(fields: [jobCardId], references: [id], onDelete: Cascade)
+
+  @@index([jobCardId])
+  @@map("job_card_complaints")
+}
+
+/// One row per checked item. Category and item are plain text so the checklist can grow.
+model JobCardInspection {
+  id        String            @id @default(uuid()) @db.Uuid
+  jobCardId String            @map("job_card_id") @db.Uuid
+  category  String            @db.VarChar(40)
+  itemName  String            @map("item_name") @db.VarChar(80)
+  result    InspectionResult?
+  remarks   String?           @db.VarChar(500)
+  createdAt DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  jobCard JobCard @relation(fields: [jobCardId], references: [id], onDelete: Cascade)
+
+  @@unique([jobCardId, category, itemName])
+  @@map("job_card_inspections")
+}
+
+model JobCardAccessory {
+  id            String   @id @default(uuid()) @db.Uuid
+  jobCardId     String   @map("job_card_id") @db.Uuid
+  accessoryName String   @map("accessory_name") @db.VarChar(80)
+  notes         String?  @db.VarChar(300)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  jobCard JobCard @relation(fields: [jobCardId], references: [id], onDelete: Cascade)
+
+  @@index([jobCardId])
+  @@map("job_card_accessories")
+}
+
+model JobCardStatusHistory {
+  id             String         @id @default(uuid()) @db.Uuid
+  jobCardId      String         @map("job_card_id") @db.Uuid
+  previousStatus JobCardStatus? @map("previous_status")
+  newStatus      JobCardStatus  @map("new_status")
+  changedById    String         @map("changed_by_id") @db.Uuid
+  remarks        String?        @db.VarChar(500)
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  jobCard   JobCard @relation(fields: [jobCardId], references: [id], onDelete: Cascade)
+  changedBy User    @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([jobCardId, createdAt])
+  @@map("job_card_status_history")
+}
+
+/// Rows are never deleted: removing a mechanic stamps `removedAt`, which keeps the history.
+model JobCardMechanicAssignment {
+  id           String    @id @default(uuid()) @db.Uuid
+  jobCardId    String    @map("job_card_id") @db.Uuid
+  mechanicId   String    @map("mechanic_id") @db.Uuid
+  assignedById String    @map("assigned_by_id") @db.Uuid
+  assignedAt   DateTime  @default(now()) @map("assigned_at") @db.Timestamptz(3)
+  removedAt    DateTime? @map("removed_at") @db.Timestamptz(3)
+
+  jobCard    JobCard @relation(fields: [jobCardId], references: [id], onDelete: Cascade)
+  mechanic   User    @relation("AssignedMechanic", fields: [mechanicId], references: [id], onDelete: Restrict)
+  assignedBy User    @relation("AssignedBy", fields: [assignedById], references: [id], onDelete: Restrict)
+
+  @@index([jobCardId])
+  @@index([mechanicId, removedAt])
+  @@map("job_card_mechanic_assignments")
 }

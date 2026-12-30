@@ -17,9 +17,9 @@ interface CardDefinition {
 }
 
 const CARDS: CardDefinition[] = [
-  { label: "Today's appointments", icon: CalendarDays, metric: (s) => s.todaysAppointments, unavailable: 'Appointments module coming soon', caption: () => 'Booked for today' },
-  { label: 'Active job cards', icon: ClipboardList, metric: (s) => s.activeJobCards, unavailable: 'Job cards module coming soon', caption: () => 'Open right now' },
-  { label: 'Vehicles under service', icon: Car, metric: (s) => s.vehiclesUnderService, unavailable: 'Needs job cards, coming soon', caption: () => 'Currently in the workshop' },
+  { label: "Today's appointments", icon: CalendarDays, metric: (s) => s.todaysAppointments, unavailable: 'Not available', caption: () => 'Booked for today' },
+  { label: 'Active job cards', icon: ClipboardList, metric: (s) => s.activeJobCards, unavailable: 'Not available', caption: () => 'Not yet completed or cancelled' },
+  { label: 'Vehicles under service', icon: Car, metric: (s) => s.vehiclesUnderService, unavailable: 'Not available', caption: () => 'Currently in the workshop' },
   { label: "Today's revenue", icon: IndianRupee, metric: (s) => s.todaysRevenuePaise, money: true, unavailable: 'Payments module coming soon', caption: () => 'Payments received today' },
   {
     label: 'Pending payments',
@@ -29,7 +29,7 @@ const CARDS: CardDefinition[] = [
     unavailable: 'Invoicing module coming soon',
     caption: (s) => `Across ${s.pendingPaymentsPaise.invoiceCount} unpaid invoice${s.pendingPaymentsPaise.invoiceCount === 1 ? '' : 's'}`,
   },
-  { label: 'Completed jobs', icon: CircleCheckBig, metric: (s) => s.completedJobsThisMonth, unavailable: 'Job cards module coming soon', caption: () => 'Finished this month' },
+  { label: 'Completed jobs', icon: CircleCheckBig, metric: (s) => s.completedJobsThisMonth, unavailable: 'Not available', caption: () => 'Finished this month' },
 ];
 
 export function SummaryCards() {

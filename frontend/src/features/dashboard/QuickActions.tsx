@@ -5,8 +5,8 @@ import { Link } from 'react-router';
 const ACTIONS: { label: string; path: string; icon: LucideIcon; soon?: boolean }[] = [
   { label: 'Add Customer', path: '/customers/new', icon: UserPlus },
   { label: 'Register Vehicle', path: '/vehicles/new', icon: CarFront },
-  { label: 'Create Appointment', path: '/appointments', icon: CalendarPlus, soon: true },
-  { label: 'Create Job Card', path: '/job-cards', icon: ClipboardPlus, soon: true },
+  { label: 'Create Appointment', path: '/appointments/new', icon: CalendarPlus },
+  { label: 'Check In Vehicle', path: '/job-cards/new', icon: ClipboardPlus },
   { label: 'Create Estimate', path: '/estimates', icon: FilePlus2, soon: true },
   { label: 'Create Invoice', path: '/invoices', icon: ReceiptText, soon: true },
 ];

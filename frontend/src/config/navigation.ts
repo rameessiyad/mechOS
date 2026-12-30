@@ -40,13 +40,13 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { title: 'Customers', path: '/customers', icon: Users },
       { title: 'Vehicles', path: '/vehicles', icon: Car },
-      { title: 'Appointments', path: '/appointments', icon: CalendarDays, summary: 'Service bookings and the workshop calendar.' },
+      { title: 'Appointments', path: '/appointments', icon: CalendarDays },
     ],
   },
   {
     label: 'Workshop floor',
     items: [
-      { title: 'Job Cards', path: '/job-cards', icon: ClipboardList, summary: 'Work orders from vehicle check-in to delivery.' },
+      { title: 'Job Cards', path: '/job-cards', icon: ClipboardList },
       { title: 'Estimates', path: '/estimates', icon: FileText, summary: 'Cost estimates and customer approvals.' },
       { title: 'Services', path: '/services', icon: Wrench, summary: 'Your service catalogue and labour rates.' },
     ],

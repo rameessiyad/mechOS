@@ -1,5 +1,6 @@
 import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
 import { activeFilter } from '../common/dto/page-query.dto.js';
+import { nextCode } from '../common/codes.js';
 import { pageArgs, type Page } from '../common/pagination.js';
 import { stripPhoneFormatting } from '../common/validation/transforms.js';
 import { Prisma } from '../generated/prisma/client.js';
@@ -83,17 +84,12 @@ export class CustomersService {
     if (!allowDuplicate) await this.assertNoDuplicate(workshopId, data);
 
     const id = await this.prisma.$transaction(async (tx) => {
-      // The row lock taken by the increment serialises concurrent creates.
-      const counter = await tx.counter.upsert({
-        where: { workshopId_key: { workshopId, key: 'customer' } },
-        create: { workshopId, key: 'customer', value: 1 },
-        update: { value: { increment: 1 } },
-      });
+      const customerCode = await nextCode(tx, workshopId, 'customer', 'CUS', 5);
       const customer = await tx.customer.create({
         data: {
           ...data,
           workshopId,
-          customerCode: `CUS-${String(counter.value).padStart(5, '0')}`,
+          customerCode,
         },
         select: { id: true },
       });
@@ -174,6 +170,16 @@ export class CustomersService {
           take: 20,
           select: { id: true, registrationNumber: true, createdAt: true },
         },
+        appointments: {
+          orderBy: { createdAt: 'desc' },
+          take: 20,
+          select: { id: true, appointmentNumber: true, createdAt: true },
+        },
+        jobCards: {
+          orderBy: { createdAt: 'desc' },
+          take: 20,
+          select: { id: true, jobCardNumber: true, createdAt: true },
+        },
       },
     });
     if (!customer) throw notFound();
@@ -184,6 +190,18 @@ export class CustomersService {
         title: 'Vehicle registered',
         detail: vehicle.registrationNumber,
         occurredAt: vehicle.createdAt,
+      })),
+      ...customer.appointments.map((appointment) => ({
+        id: `appointment-${appointment.id}`,
+        title: 'Appointment booked',
+        detail: appointment.appointmentNumber,
+        occurredAt: appointment.createdAt,
+      })),
+      ...customer.jobCards.map((jobCard) => ({
+        id: `job-card-${jobCard.id}`,
+        title: 'Job card opened',
+        detail: jobCard.jobCardNumber,
+        occurredAt: jobCard.createdAt,
       })),
       { id: 'created', title: 'Customer added', detail: null, occurredAt: customer.createdAt },
     ];

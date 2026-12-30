@@ -6,10 +6,12 @@ import { AuthModule } from './auth/auth.module.js';
 import { SecurityModule } from './auth/security.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
+import { AppointmentsModule } from './appointments/appointments.module.js';
 import { validateEnv } from './config/env.js';
 import { CustomersModule } from './customers/customers.module.js';
 import { DashboardModule } from './dashboard/dashboard.module.js';
 import { HealthController } from './health/health.controller.js';
+import { JobCardsModule } from './job-cards/job-cards.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
 import { VehiclesModule } from './vehicles/vehicles.module.js';
@@ -27,6 +29,8 @@ import { WorkshopModule } from './workshop/workshop.module.js';
     DashboardModule,
     CustomersModule,
     VehiclesModule,
+    AppointmentsModule,
+    JobCardsModule,
   ],
   controllers: [HealthController],
   providers: [

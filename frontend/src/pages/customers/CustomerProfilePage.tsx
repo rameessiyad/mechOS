@@ -1,4 +1,4 @@
-import { Car, History, Mail, MapPin, Pencil, Phone, Plus, Power, PowerOff, Trash2, UserRound } from 'lucide-react';
+import { CalendarPlus, Car, History, Mail, MapPin, Pencil, Phone, Plus, Power, PowerOff, Trash2, UserRound } from 'lucide-react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import { StatusBadge } from '@/components/data/StatusBadge';
 import { ConfirmDialog } from '@/components/feedback/ConfirmDialog';
@@ -33,7 +33,7 @@ function Activity({ id }: { id: string }) {
         ))}
       </ol>
       <p className="flex items-center gap-2 text-xs text-muted-foreground">
-        <History className="size-3.5" /> Service and invoice history will appear here once job cards and billing are available.
+        <History className="size-3.5" /> Invoice history will appear here once billing is available.
       </p>
     </div>
   );
@@ -78,6 +78,7 @@ export function CustomerProfilePage() {
         actions={
           <>
             {addVehicle && <Button asChild><Link to={addVehicle}><Plus /> Add vehicle</Link></Button>}
+            {canEdit && customer.isActive && <Button asChild variant="outline"><Link to={`/appointments/new?customerId=${customer.id}`}><CalendarPlus /> Book appointment</Link></Button>}
             {canEdit && <Button asChild variant="outline"><Link to={`/customers/${customer.id}/edit`}><Pencil /> Edit</Link></Button>}
             {canEdit && (customer.isActive ? (
               <Button variant="outline" onClick={() => actions.deactivate(customer)}><PowerOff /> Deactivate</Button>
