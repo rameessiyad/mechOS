@@ -25,9 +25,9 @@ interface TabProps {
 /** A card with a save button that appears only once something has changed. */
 function Panel({ title, dirty, pending, onSave, onReset, children }: { title: string; dirty?: boolean; pending?: boolean; onSave?: () => void; onReset?: () => void; children: ReactNode }) {
   return (
-    <Card className="gap-4 shadow-card">
+    <Card className="gap-4">
       <CardHeader className="flex min-h-9 flex-wrap items-center justify-between gap-3">
-        <CardTitle className="font-display"><h2>{title}</h2></CardTitle>
+        <CardTitle><h2>{title}</h2></CardTitle>
         {dirty && (
           <div className="flex gap-2">
             <Button size="sm" variant="ghost" onClick={onReset} disabled={pending}>Discard</Button>

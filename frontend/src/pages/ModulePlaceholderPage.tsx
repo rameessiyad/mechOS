@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { EmptyState } from '@/components/feedback/States';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import type { NavItem } from '@/config/navigation';
@@ -7,11 +8,8 @@ import type { NavItem } from '@/config/navigation';
 export function ModulePlaceholderPage({ item }: { item: NavItem }) {
   return (
     <div className="grid gap-6">
-      <header>
-        <h1 className="text-2xl font-semibold">{item.title}</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">{item.summary}</p>
-      </header>
-      <Card className="bg-blueprint py-8 shadow-card">
+      <PageHeader icon={item.icon} title={item.title} description={item.summary} />
+      <Card className="bg-blueprint py-14">
         <EmptyState
           icon={item.icon}
           title={`${item.title} is not available yet`}

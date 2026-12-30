@@ -61,7 +61,7 @@ export function CustomerPicker({ id, value, onChange, onCreateNew, invalid }: Cu
       }}
     >
       <PopoverTrigger asChild>
-        <button id={id} type="button" aria-invalid={invalid} className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-field px-3 text-left text-sm transition-colors hover:border-ring/50 aria-invalid:border-destructive">
+        <button id={id} type="button" aria-invalid={invalid} className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-input bg-field px-3.5 text-left text-sm transition-[border-color,box-shadow] outline-none hover:border-ring/50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/25 aria-invalid:border-destructive data-[state=open]:border-ring data-[state=open]:ring-[3px] data-[state=open]:ring-ring/25">
           {value ? (
             <span className="truncate">
               <span className="font-medium">{value.name}</span>
@@ -73,7 +73,7 @@ export function CustomerPicker({ id, value, onChange, onCreateNew, invalid }: Cu
           <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) p-0">
+      <PopoverContent align="start" className="w-(--radix-popover-trigger-width) overflow-hidden p-0">
         <div className="relative border-b p-2">
           <Search className="pointer-events-none absolute top-1/2 left-5 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -94,7 +94,7 @@ export function CustomerPicker({ id, value, onChange, onCreateNew, invalid }: Cu
             }}
           />
         </div>
-        <ul id={listId} role="listbox" aria-label="Customers" className="max-h-64 overflow-auto p-1">
+        <ul id={listId} role="listbox" aria-label="Customers" className="max-h-64 overflow-auto p-1.5">
           {items.map((customer, index) => (
             <li
               key={customer.id}
@@ -114,7 +114,7 @@ export function CustomerPicker({ id, value, onChange, onCreateNew, invalid }: Cu
           ))}
         </ul>
         {items.length === 0 && (
-          <p className="px-3 pb-3 text-center text-sm text-muted-foreground">
+          <p className="px-3 py-4 text-center text-sm text-muted-foreground">
             {query.isError ? 'Customers could not be loaded.' : query.isFetching ? 'Searching…' : 'No matching customers.'}
           </p>
         )}

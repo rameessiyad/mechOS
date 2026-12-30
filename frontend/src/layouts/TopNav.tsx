@@ -35,7 +35,7 @@ export function TopNav({ onLogout, loggingOut }: { onLogout: () => void; logging
   const leaf = rest === 'new' ? 'New' : rest.endsWith('/edit') ? 'Edit' : rest ? 'Details' : null;
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-background/85 px-3 backdrop-blur sm:px-5">
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b bg-background/80 px-3 backdrop-blur-md sm:px-6">
       <SidebarTrigger className="size-9" />
       <Separator orientation="vertical" className="mr-1 data-[orientation=vertical]:h-5" />
       <Breadcrumb className="min-w-0">
@@ -76,11 +76,14 @@ export function TopNav({ onLogout, loggingOut }: { onLogout: () => void; logging
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="h-10 gap-2 px-2" aria-label="Account menu">
+            <Button variant="ghost" className="ml-1 h-11 gap-2.5 px-2 text-foreground" aria-label="Account menu">
               <Avatar className="size-8">
-                <AvatarFallback className="bg-primary text-xs font-semibold text-primary-foreground">{initials(user.name)}</AvatarFallback>
+                <AvatarFallback className="bg-action text-xs font-semibold text-action-foreground">{initials(user.name)}</AvatarFallback>
               </Avatar>
-              <span className="hidden max-w-36 truncate md:block">{user.name}</span>
+              <span className="hidden max-w-40 text-left leading-tight md:grid">
+                <span className="truncate font-semibold">{user.name}</span>
+                <span className="truncate text-xs font-normal text-muted-foreground">{ROLE_LABELS[user.role]}</span>
+              </span>
               <ChevronDown className="hidden text-muted-foreground md:block" />
             </Button>
           </DropdownMenuTrigger>

@@ -29,18 +29,18 @@ export function VehicleListPage() {
       sortKey: 'registrationNumber',
       cell: (v) => (
         <Link to={`/vehicles/${v.id}`} className="flex items-center gap-3 hover:text-highlight">
-          <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-highlight">
+          <span className="grid size-9 shrink-0 place-items-center rounded-lg icon-tile">
             <CategoryIcon category={v.category} />
           </span>
           <RegistrationPlate value={v.registrationNumber} />
         </Link>
       ),
     },
-    { header: 'Category', className: 'hidden 2xl:table-cell', cell: (v) => CATEGORY_LABELS[v.category] },
+    { header: 'Category', className: 'hidden @7xl:table-cell', cell: (v) => CATEGORY_LABELS[v.category] },
     {
       header: 'Brand & model',
       sortKey: 'brand',
-      className: 'hidden sm:table-cell',
+      className: 'hidden @lg:table-cell',
       cell: (v) => (
         <span className="block max-w-48 truncate">
           <span className="font-medium">{v.brand ?? '—'}</span>
@@ -48,16 +48,16 @@ export function VehicleListPage() {
         </span>
       ),
     },
-    { header: 'Fuel', className: 'hidden lg:table-cell', cell: (v) => (v.fuelType ? FUEL_LABELS[v.fuelType] : '—') },
+    { header: 'Fuel', className: 'hidden @4xl:table-cell', cell: (v) => (v.fuelType ? FUEL_LABELS[v.fuelType] : '—') },
     {
       header: 'Customer',
       sortKey: 'customer',
-      className: 'hidden md:table-cell',
+      className: 'hidden @3xl:table-cell',
       cell: (v) => <Link to={`/customers/${v.customer.id}`} className="block max-w-44 truncate hover:text-highlight hover:underline">{v.customer.name}</Link>,
     },
-    { header: 'Odometer', sortKey: 'odometerReading', className: 'hidden lg:table-cell', cell: (v) => <span className="tabular-nums">{formatOdometer(v.odometerReading) ?? '—'}</span> },
-    { header: 'Reg. date', sortKey: 'registrationDate', className: 'hidden xl:table-cell', cell: (v) => (v.registrationDate ? formatCalendarDate(v.registrationDate, { day: 'numeric', month: 'short', year: 'numeric' }) : '—') },
-    { header: 'Status', className: 'hidden sm:table-cell', cell: (v) => <StatusBadge active={v.isActive} /> },
+    { header: 'Odometer', sortKey: 'odometerReading', className: 'hidden @5xl:table-cell', cell: (v) => <span className="tabular-nums">{formatOdometer(v.odometerReading) ?? '—'}</span> },
+    { header: 'Reg. date', sortKey: 'registrationDate', className: 'hidden @6xl:table-cell', cell: (v) => (v.registrationDate ? formatCalendarDate(v.registrationDate, { day: 'numeric', month: 'short', year: 'numeric' }) : '—') },
+    { header: 'Status', className: 'hidden @xl:table-cell', cell: (v) => <StatusBadge active={v.isActive} /> },
     {
       header: 'Actions',
       cell: (v) => (
@@ -84,7 +84,7 @@ export function VehicleListPage() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <PageHeader icon={Car} title="Vehicles" description="Every car and bike your workshop looks after." actions={addButton} />
-      <Card className="gap-0 overflow-hidden py-0 shadow-card">
+      <Card className="gap-0 overflow-hidden py-0">
         <ListToolbar
           params={params}
           searchPlaceholder="Search registration, owner, brand or model"

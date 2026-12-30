@@ -32,10 +32,10 @@ interface Props {
 
 function Section({ icon: Icon, title, hint, children }: { icon: typeof Gauge; title: string; hint?: string; children: React.ReactNode }) {
   return (
-    <Card className="gap-4 shadow-card">
+    <Card className="gap-4">
       <CardHeader>
-        <CardTitle className="flex items-center gap-3 font-display">
-          <span className="grid size-8 place-items-center rounded-lg bg-accent text-highlight"><Icon className="size-4" /></span>
+        <CardTitle className="flex items-center gap-3">
+          <span className="grid size-9 place-items-center rounded-lg icon-tile"><Icon className="size-4" /></span>
           <span className="grid gap-0.5">
             <h2>{title}</h2>
             {hint && <span className="font-sans text-xs font-normal text-muted-foreground">{hint}</span>}
@@ -201,7 +201,7 @@ export function CheckInForm({ appointmentId, initialCustomer, initialVehicle, in
         </Alert>
       )}
 
-      <div className="sticky bottom-0 z-10 -mx-1 flex justify-end gap-2 rounded-xl border bg-card/95 p-3 shadow-card backdrop-blur">
+      <div className="sticky bottom-0 z-10 flex justify-end gap-2 rounded-2xl border border-input bg-popover/90 p-3 shadow-overlay backdrop-blur-md">
         <Button type="button" variant="ghost" onClick={onCancel}>Cancel</Button>
         <Button type="submit" disabled={checkIn.isPending}>
           {checkIn.isPending && <Spinner />}

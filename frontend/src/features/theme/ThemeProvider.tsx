@@ -26,6 +26,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', resolved === 'dark');
+    // Keep the mobile browser's toolbar on the page colour.
+    const background = getComputedStyle(document.documentElement).getPropertyValue('--background').trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', background);
   }, [resolved]);
 
   const setPreference = useCallback((next: ThemePreference) => {

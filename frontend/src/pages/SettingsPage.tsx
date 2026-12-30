@@ -21,17 +21,17 @@ export function SettingsPage() {
   const isMobile = useIsMobile();
 
   return (
-    <div className="grid max-w-5xl grid-cols-[minmax(0,1fr)] gap-6">
+    <div className="grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-6">
       <PageHeader icon={Settings} title="Settings" description="Workshop profile, your account and appearance." />
       <Tabs
         orientation={isMobile ? 'horizontal' : 'vertical'}
         value={tab}
         onValueChange={(value) => setParams({ tab: value }, { replace: true })}
-        className="gap-6"
+        className="gap-6 md:gap-8"
       >
-        <TabsList variant="line" className="max-w-full justify-start overflow-x-auto md:w-52 md:items-stretch">
+        <TabsList variant="line" className="max-w-full justify-start overflow-x-auto md:w-56 md:items-stretch md:gap-1 md:p-0">
           {SECTIONS.map(({ value, label, icon: Icon }) => (
-            <TabsTrigger key={value} value={value} className="flex-none gap-2 px-3 md:h-10 data-[state=active]:[&>svg]:text-highlight">
+            <TabsTrigger key={value} value={value} className="flex-none px-4 md:h-11">
               <Icon />
               {label}
             </TabsTrigger>

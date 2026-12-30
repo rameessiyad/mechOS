@@ -11,7 +11,7 @@ import { WorkshopFields } from '@/components/forms/WorkshopFields';
 import { Button } from '@/components/ui/button';
 import { authApi } from '@/features/auth/api';
 import { startClientSession, useSetupStatus } from '@/features/auth/session';
-import { AuthLayout } from '@/layouts/AuthLayout';
+import { AuthLayout, AuthPanel } from '@/layouts/AuthLayout';
 import { getErrorMessage } from '@/lib/api-client';
 import { emailSchema, nameSchema, newPasswordSchema, workshopSchema } from '@/lib/validation';
 import { cn } from '@/lib/utils';
@@ -63,10 +63,7 @@ export function SetupPage() {
 
   return (
     <AuthLayout>
-      <div className="w-full max-w-lg">
-        <h1 className="text-2xl font-semibold">Set up your workshop</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">This is done once and creates the owner account.</p>
-
+      <AuthPanel wide title="Set up your workshop" description="This is done once and creates the owner account.">
         {status.isError ? (
           <ErrorState error={status.error} onRetry={() => void status.refetch()} />
         ) : (
@@ -74,7 +71,7 @@ export function SetupPage() {
             <ol className="mt-6 grid grid-cols-2 gap-2">
               {STEPS.map((label, index) => (
                 <li key={label} aria-current={index === step ? 'step' : undefined}>
-                  <span className={cn('block h-1 rounded-full', index <= step ? 'bg-highlight' : 'bg-secondary')} />
+                  <span className={cn('block h-1 rounded-full', index <= step ? 'bg-linear-to-r from-primary to-highlight' : 'bg-secondary')} />
                   <span className={cn('mt-2 block text-xs font-medium', index === step ? 'text-foreground' : 'text-muted-foreground')}>
                     {index + 1}. {label}
                   </span>
@@ -119,7 +116,7 @@ export function SetupPage() {
             </form>
           </>
         )}
-      </div>
+      </AuthPanel>
     </AuthLayout>
   );
 }

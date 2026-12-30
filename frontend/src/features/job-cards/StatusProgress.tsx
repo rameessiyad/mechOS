@@ -19,12 +19,12 @@ export function StatusProgress({ job }: { job: JobCard }) {
         const active = index === current && !done;
         return (
           <li key={stage} aria-current={active ? 'step' : undefined} className="relative grid min-w-24 flex-1 justify-items-center gap-2 px-1 text-center">
-            {index > 0 && <span aria-hidden="true" className={cn('absolute top-3.5 right-1/2 h-0.5 w-full -translate-y-1/2', index <= current ? 'bg-highlight' : 'bg-border')} />}
+            {index > 0 && <span aria-hidden="true" className={cn('absolute top-4 right-[calc(50%+1.25rem)] left-[calc(-50%+1.25rem)] h-0.5 -translate-y-1/2 rounded-full', index <= current ? 'bg-primary' : 'bg-border')} />}
             <span
               className={cn(
-                'relative grid size-7 place-items-center rounded-full border-2 border-border bg-card text-xs font-semibold text-muted-foreground',
-                done && 'border-highlight bg-highlight text-card',
-                active && !paused && 'border-highlight text-highlight ring-4 ring-highlight/20',
+                'relative grid size-8 place-items-center rounded-full border-2 border-input bg-card text-xs font-semibold text-muted-foreground',
+                done && 'border-action bg-action text-action-foreground',
+                active && !paused && 'border-highlight text-highlight ring-4 ring-highlight/15',
                 active && job.status === 'ON_HOLD' && 'border-warning text-warning ring-4 ring-warning/20',
                 active && job.status === 'CANCELLED' && 'border-destructive text-destructive',
               )}

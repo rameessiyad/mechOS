@@ -6,6 +6,12 @@
     <meta name="description" content="MechOS workshop management system" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>MechOS</title>
+    <meta name="theme-color" content="#f5f8fd" />
+    <style>
+      /* Page colour until the stylesheet arrives; same values as --background in index.css. */
+      html { background: #f5f8fd; color-scheme: light; }
+      html.dark { background: #050816; color-scheme: dark; }
+    </style>
     <script>
       // Apply the saved theme before first paint to avoid a flash.
       (function () {
@@ -14,6 +20,7 @@
         var dark = stored === 'dark' ||
           (stored !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.classList.toggle('dark', dark);
+        document.querySelector('meta[name="theme-color"]').content = dark ? '#050816' : '#f5f8fd';
       })();
     </script>
   </head>

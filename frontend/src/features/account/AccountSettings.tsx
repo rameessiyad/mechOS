@@ -91,7 +91,7 @@ function PasswordForm() {
 export function AccountSettings() {
   return (
     <div className="grid gap-4">
-      <Card className="shadow-card">
+      <Card>
         <CardHeader>
           <CardTitle>Profile</CardTitle>
           <CardDescription>Your account information.</CardDescription>
@@ -100,7 +100,7 @@ export function AccountSettings() {
           <ProfileForm />
         </CardContent>
       </Card>
-      <Card className="shadow-card">
+      <Card>
         <CardHeader>
           <CardTitle>Password</CardTitle>
           <CardDescription>Changing it signs you out on every device.</CardDescription>

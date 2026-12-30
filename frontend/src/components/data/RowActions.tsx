@@ -17,11 +17,11 @@ export function RowActions({ label, actions }: { label: string; actions: RowActi
     <div className="flex justify-end">
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-sm" aria-label={`Actions for ${label}`}>
+          <Button variant="ghost" size="icon-sm" className="border border-transparent group-hover/row:border-input data-[state=open]:border-input data-[state=open]:bg-accent data-[state=open]:text-highlight" aria-label={`Actions for ${label}`}>
             <MoreHorizontal />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-44">
+        <DropdownMenuContent align="end" className="w-48">
           {actions.filter((action) => !action.hidden).map(({ label: text, icon: Icon, to, onSelect, destructive }) =>
             to ? (
               <DropdownMenuItem key={text} asChild>

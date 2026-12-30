@@ -20,15 +20,15 @@ export function PageHeader({ icon: Icon, title, description, actions, back }: Pa
       )}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex min-w-0 items-center gap-4">
-          <span className="hidden size-12 shrink-0 place-items-center rounded-xl border bg-linear-to-br from-accent to-card text-highlight shadow-card sm:grid">
-            <Icon className="size-5" />
+          <span className="hidden size-13 shrink-0 place-items-center rounded-2xl icon-tile sm:grid">
+            <Icon className="size-6" />
           </span>
           <div className="min-w-0">
-            <h1 className="text-2xl font-semibold sm:text-[1.7rem]">{title}</h1>
-            {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+            <h1 className="text-2xl font-semibold sm:text-3xl">{title}</h1>
+            {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
           </div>
         </div>
-        {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+        {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
       </div>
     </header>
   );

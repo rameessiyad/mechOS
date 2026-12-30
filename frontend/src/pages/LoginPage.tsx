@@ -8,7 +8,7 @@ import { TextField } from '@/components/forms/TextField';
 import { Button } from '@/components/ui/button';
 import { authApi } from '@/features/auth/api';
 import { startClientSession, useSetupStatus } from '@/features/auth/session';
-import { AuthLayout } from '@/layouts/AuthLayout';
+import { AuthLayout, AuthPanel } from '@/layouts/AuthLayout';
 import { getErrorMessage } from '@/lib/api-client';
 import { emailSchema } from '@/lib/validation';
 
@@ -28,14 +28,11 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <div className="w-full max-w-sm">
-        <h1 className="text-2xl font-semibold">Sign in</h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">Enter your workshop account details.</p>
-
+      <AuthPanel title="Sign in" description="Enter your workshop account details.">
         {setup.isError ? (
           <ErrorState error={setup.error} onRetry={() => void setup.refetch()} />
         ) : (
-          <form noValidate className="mt-7 grid gap-4" onSubmit={handleSubmit((values) => login.mutate(values))}>
+          <form noValidate className="mt-7 grid gap-5" onSubmit={handleSubmit((values) => login.mutate(values))}>
             {notice && !login.isError && <Alert tone="success">{notice}</Alert>}
             {login.isError && <Alert tone="error">{getErrorMessage(login.error)}</Alert>}
             <TextField label="Email" type="email" autoComplete="username" autoFocus {...register('email')} error={formState.errors.email?.message} />
@@ -46,7 +43,7 @@ export function LoginPage() {
             </Button>
           </form>
         )}
-      </div>
+      </AuthPanel>
     </AuthLayout>
   );
 }

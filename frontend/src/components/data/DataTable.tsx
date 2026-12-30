@@ -1,18 +1,18 @@
 import type { UseQueryResult } from '@tanstack/react-query';
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { ErrorState } from '@/components/feedback/States';
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import type { ListParams } from '@/hooks/use-list-params';
 import { cn } from '@/lib/utils';
+import { Pagination } from './Pagination';
 
 export interface Column<T> {
   header: string;
   cell: (row: T) => ReactNode;
   sortKey?: string;
-  /** Use responsive classes here to drop less important columns on narrow screens. */
+  /** Drop less important columns when the table is narrow, e.g. `hidden @3xl:table-cell`. */
   className?: string;
 }
 
@@ -47,15 +47,15 @@ export function DataTable<T extends { id: string }>({ query, columns, params, no
   return (
     <div aria-busy={query.isFetching}>
       <Table className={cn('transition-opacity', query.isPlaceholderData && 'opacity-60')}>
-        <TableHeader className="bg-muted/50">
-          <TableRow className="hover:bg-transparent">
+        <TableHeader>
+          <TableRow>
             {columns.map((column) => {
               const sorted = column.sortKey === params.sortBy;
               const Icon = !sorted ? ChevronsUpDown : params.sortOrder === 'asc' ? ArrowUp : ArrowDown;
               return (
                 <TableHead key={column.header} className={column.className} aria-sort={sorted ? (params.sortOrder === 'asc' ? 'ascending' : 'descending') : undefined}>
                   {column.sortKey ? (
-                    <button type="button" onClick={() => params.toggleSort(column.sortKey!)} className={cn('flex items-center gap-1 uppercase hover:text-foreground', sorted && 'text-foreground')}>
+                    <button type="button" onClick={() => params.toggleSort(column.sortKey!)} className={cn('-mx-1.5 flex items-center gap-1 rounded-md px-1.5 py-1 tracking-[0.08em] uppercase outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring', sorted && 'text-highlight')}>
                       {column.header}
                       <Icon aria-hidden="true" className={cn('size-3.5', !sorted && 'opacity-50')} />
                     </button>
@@ -88,21 +88,7 @@ export function DataTable<T extends { id: string }>({ query, columns, params, no
         </TableBody>
       </Table>
       {data && (
-        <nav aria-label="Pagination" className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3">
-          <p className="text-sm text-muted-foreground">
-            {(data.page - 1) * data.pageSize + 1}–{Math.min(data.page * data.pageSize, data.total)} of {data.total} {noun}
-            {data.total === 1 ? '' : 's'}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button variant="outline" size="sm" disabled={params.page <= 1} onClick={() => params.set({ page: String(params.page - 1) })}>
-              <ChevronLeft /> Previous
-            </Button>
-            <span className="text-sm text-muted-foreground tabular-nums">{params.page} / {pageCount}</span>
-            <Button variant="outline" size="sm" disabled={params.page >= pageCount} onClick={() => params.set({ page: String(params.page + 1) })}>
-              Next <ChevronRight />
-            </Button>
-          </div>
-        </nav>
+        <Pagination page={data.page} pageSize={data.pageSize} pageCount={pageCount} total={data.total} noun={noun} onChange={(page) => params.set({ page: String(page) })} />
       )}
     </div>
   );

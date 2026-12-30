@@ -111,7 +111,7 @@ function VehicleChoices({ customerId, selected, onSelect, onAdd, optional }: { c
                 onClick={() => onSelect(active && optional ? null : vehicle)}
                 className={cn('flex items-center gap-3 rounded-xl border border-input bg-field p-3 text-left transition-colors hover:border-ring/50', active && 'border-highlight bg-accent ring-1 ring-highlight')}
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-muted text-highlight"><CategoryIcon category={vehicle.category} /></span>
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg icon-tile"><CategoryIcon category={vehicle.category} /></span>
                 <span className="grid min-w-0 gap-1">
                   <RegistrationPlate value={vehicle.registrationNumber} />
                   <span className="truncate text-xs text-muted-foreground">

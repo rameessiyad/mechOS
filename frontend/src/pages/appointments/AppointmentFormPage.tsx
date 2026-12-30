@@ -26,7 +26,7 @@ export function AppointmentFormPage() {
         title={id ? `Edit ${appointment?.appointmentNumber ?? 'appointment'}` : 'Book appointment'}
         back={{ to: id ? `/appointments/${id}` : '/appointments', label: id ? 'Back to appointment' : 'All appointments' }}
       />
-      <Card className="shadow-card">
+      <Card>
         <CardContent>
           {id && existing.isError ? (
             <ErrorState error={existing.error} onRetry={() => void existing.refetch()} />

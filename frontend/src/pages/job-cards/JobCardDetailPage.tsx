@@ -52,7 +52,7 @@ export function JobCardDetailPage() {
     { value: 'accessories', label: 'Accessories', content: <AccessoriesTab job={job} editable={editable} /> },
     { value: 'mechanics', label: 'Mechanics', content: <MechanicsTab job={job} editable={editable} /> },
     { value: 'notes', label: 'Notes', content: <NotesTab job={job} editable={editable} /> },
-    { value: 'history', label: 'History', content: <Card className="shadow-card"><CardContent><StatusHistory history={job.statusHistory} /></CardContent></Card> },
+    { value: 'history', label: 'History', content: <Card><CardContent><StatusHistory history={job.statusHistory} /></CardContent></Card> },
   ];
 
   return (
@@ -84,7 +84,7 @@ export function JobCardDetailPage() {
         }
       />
 
-      <Card className="py-4 shadow-card">
+      <Card className="py-4">
         <CardContent className="px-3"><StatusProgress job={job} /></CardContent>
       </Card>
 

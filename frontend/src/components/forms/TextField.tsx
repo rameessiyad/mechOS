@@ -19,7 +19,7 @@ export function TextField({ label, error, hint, type = 'text', className, id, ..
   const isPassword = type === 'password';
 
   return (
-    <div className={cn('grid content-start gap-1.5', className)}>
+    <div className={cn('grid content-start gap-2', className)}>
       <Label htmlFor={inputId}>{label}</Label>
       <div className="relative">
         <Input
@@ -27,7 +27,7 @@ export function TextField({ label, error, hint, type = 'text', className, id, ..
           type={isPassword && revealed ? 'text' : type}
           aria-invalid={Boolean(error)}
           aria-describedby={error || hint ? messageId : undefined}
-          className={cn('h-10', isPassword && 'pr-10')}
+          className={cn(isPassword && 'pr-10')}
           {...props}
         />
         {isPassword && (
@@ -42,7 +42,7 @@ export function TextField({ label, error, hint, type = 'text', className, id, ..
         )}
       </div>
       {(error || hint) && (
-        <p id={messageId} className={cn('text-xs', error ? 'text-destructive' : 'text-muted-foreground')}>
+        <p id={messageId} className={cn('text-xs', error ? 'font-medium text-destructive' : 'text-muted-foreground')}>
           {error ?? hint}
         </p>
       )}

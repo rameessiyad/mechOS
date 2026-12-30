@@ -14,9 +14,9 @@ import { CustomerVehicleSelect, type PickedVehicle } from '@/features/job-cards/
 import { useStaff } from '@/features/staff/api';
 import { toOptions } from '@/features/vehicles/types';
 import { getErrorMessage } from '@/lib/api-client';
+import { localToday } from '@/lib/calendar-date';
 import { toast } from '@/lib/toast';
 import { useSaveAppointment } from './api';
-import { localToday } from './AppointmentCalendar';
 import { SERVICE_CATEGORY_LABELS, type Appointment } from './types';
 
 const schema = z.object({

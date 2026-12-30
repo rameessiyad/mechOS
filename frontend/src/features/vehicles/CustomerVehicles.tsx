@@ -31,10 +31,10 @@ export function CustomerVehicles({ customerId, addLink }: { customerId: string; 
         <p className="text-sm text-muted-foreground">{query.data.total} vehicle{query.data.total === 1 ? '' : 's'}</p>
         {addButton}
       </div>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {query.data.items.map((vehicle) => (
           <li key={vehicle.id}>
-            <Link to={`/vehicles/${vehicle.id}`} className="grid gap-3 rounded-xl border bg-card p-4 shadow-card transition hover:-translate-y-0.5 hover:border-highlight/50">
+            <Link to={`/vehicles/${vehicle.id}`} className="grid gap-3 rounded-xl border surface p-5 shadow-card transition-colors hover:border-primary/60">
               <div className="flex items-center justify-between gap-2">
                 <RegistrationPlate value={vehicle.registrationNumber} />
                 <StatusBadge active={vehicle.isActive} />

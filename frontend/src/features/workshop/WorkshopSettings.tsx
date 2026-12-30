@@ -57,7 +57,7 @@ export function WorkshopSettings() {
   const workshop = useWorkshop();
 
   return (
-    <Card className="shadow-card">
+    <Card>
       <CardHeader>
         <CardTitle>Workshop profile</CardTitle>
         <CardDescription>Basic business information.</CardDescription>

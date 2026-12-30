@@ -28,22 +28,22 @@ export function CustomerListPage() {
       sortKey: 'name',
       cell: (c) => (
         <Link to={`/customers/${c.id}`} className="group flex items-center gap-3">
-          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-highlight">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full text-xs font-semibold icon-tile">
             {c.name.slice(0, 2).toUpperCase()}
           </span>
           <span className="min-w-0">
-            <span className="block max-w-56 truncate font-semibold group-hover:text-highlight">{c.name}</span>
-            <span className="block text-xs text-muted-foreground md:hidden">{c.phone}</span>
+            <span className="block max-w-32 truncate @lg:max-w-56 font-semibold group-hover:text-highlight">{c.name}</span>
+            <span className="block text-xs text-muted-foreground @xl:hidden">{c.phone}</span>
           </span>
         </Link>
       ),
     },
-    { header: 'Code', sortKey: 'customerCode', className: 'hidden sm:table-cell', cell: (c) => <span className="font-mono text-xs text-muted-foreground">{c.customerCode}</span> },
-    { header: 'Phone', className: 'hidden md:table-cell', cell: (c) => <span className="tabular-nums">{c.phone}</span> },
-    { header: 'Email', className: 'hidden xl:table-cell', cell: (c) => <span className="block max-w-52 truncate">{c.email ?? '—'}</span> },
-    { header: 'City', sortKey: 'city', className: 'hidden lg:table-cell', cell: (c) => c.city ?? '—' },
-    { header: 'Vehicles', sortKey: 'vehicles', className: 'hidden sm:table-cell', cell: (c) => <span className="tabular-nums">{c.vehicleCount}</span> },
-    { header: 'Registered', sortKey: 'createdAt', className: 'hidden lg:table-cell', cell: (c) => formatDate(c.createdAt) },
+    { header: 'Code', sortKey: 'customerCode', className: 'hidden @2xl:table-cell', cell: (c) => <span className="font-mono text-xs text-muted-foreground">{c.customerCode}</span> },
+    { header: 'Phone', className: 'hidden @xl:table-cell', cell: (c) => <span className="tabular-nums">{c.phone}</span> },
+    { header: 'Email', className: 'hidden @6xl:table-cell', cell: (c) => <span className="block max-w-52 truncate">{c.email ?? '—'}</span> },
+    { header: 'City', sortKey: 'city', className: 'hidden @4xl:table-cell', cell: (c) => c.city ?? '—' },
+    { header: 'Vehicles', sortKey: 'vehicles', className: 'hidden @3xl:table-cell', cell: (c) => <span className="tabular-nums">{c.vehicleCount}</span> },
+    { header: 'Registered', sortKey: 'createdAt', className: 'hidden @5xl:table-cell', cell: (c) => formatDate(c.createdAt) },
     { header: 'Status', cell: (c) => <StatusBadge active={c.isActive} /> },
     {
       header: 'Actions',
@@ -73,7 +73,7 @@ export function CustomerListPage() {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <PageHeader icon={Users} title="Customers" description="Profiles, contact details and the vehicles they own." actions={addButton} />
-      <Card className="gap-0 overflow-hidden py-0 shadow-card">
+      <Card className="gap-0 overflow-hidden py-0">
         <ListToolbar
           params={params}
           searchPlaceholder="Search name, phone, email or code"

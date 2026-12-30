@@ -47,6 +47,7 @@ export function JobCardsPage() {
     },
     {
       header: 'Vehicle',
+      className: 'hidden @3xl:table-cell',
       cell: (j) => (
         <span className="grid justify-items-start gap-1">
           <RegistrationPlate value={j.vehicle.registrationNumber} />
@@ -54,13 +55,13 @@ export function JobCardsPage() {
         </span>
       ),
     },
-    { header: 'Created', sortKey: 'createdAt', className: 'hidden md:table-cell', cell: (j) => formatDate(j.createdAt) },
-    { header: 'Mechanic', className: 'hidden lg:table-cell', cell: (j) => j.mechanics.map((m) => m.name).join(', ') || <span className="text-muted-foreground">Unassigned</span> },
-    { header: 'Advisor', className: 'hidden 2xl:table-cell', cell: (j) => j.advisor?.name ?? <span className="text-muted-foreground">—</span> },
+    { header: 'Created', sortKey: 'createdAt', className: 'hidden @min-[70rem]:table-cell', cell: (j) => formatDate(j.createdAt) },
+    { header: 'Mechanic', className: 'hidden @min-[65rem]:table-cell', cell: (j) => j.mechanics.map((m) => m.name).join(', ') || <span className="text-muted-foreground">Unassigned</span> },
+    { header: 'Advisor', className: 'hidden @min-[78rem]:table-cell', cell: (j) => j.advisor?.name ?? <span className="text-muted-foreground">—</span> },
     {
       header: 'Delivery due',
       sortKey: 'expectedDeliveryAt',
-      className: 'hidden xl:table-cell',
+      className: 'hidden @min-[57rem]:table-cell',
       cell: (j) =>
         j.expectedDeliveryAt ? (
           <span className={cn(isOverdue(j) && 'font-semibold text-destructive')}>{formatDateTime(j.expectedDeliveryAt)}</span>
@@ -73,7 +74,7 @@ export function JobCardsPage() {
       header: 'Actions',
       className: 'text-right',
       cell: (j) => (
-        <Button asChild size="icon-sm" variant="ghost">
+        <Button asChild size="icon-sm" variant="ghost" className="border border-transparent group-hover/row:border-input">
           <Link to={`/job-cards/${j.id}/print`} aria-label={`Print ${j.jobCardNumber}`}><Printer /></Link>
         </Button>
       ),
@@ -101,7 +102,7 @@ export function JobCardsPage() {
           </>
         }
       />
-      <Card className="gap-0 overflow-hidden py-0 shadow-card">
+      <Card className="gap-0 overflow-hidden py-0">
         <ListToolbar
           params={params}
           searchPlaceholder="Search job number, customer or registration"

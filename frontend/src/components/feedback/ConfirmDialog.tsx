@@ -1,4 +1,5 @@
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
+import { CircleHelp, TriangleAlert } from 'lucide-react';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 export interface Confirmation {
   title: string;
@@ -14,6 +15,9 @@ export function ConfirmDialog({ confirmation, onClose }: { confirmation: Confirm
     <AlertDialog open={confirmation !== null} onOpenChange={(open) => !open && onClose()}>
       <AlertDialogContent>
         <AlertDialogHeader>
+          <AlertDialogMedia className={confirmation?.destructive ? '[--tile:var(--destructive)]' : undefined}>
+            {confirmation?.destructive ? <TriangleAlert /> : <CircleHelp />}
+          </AlertDialogMedia>
           <AlertDialogTitle>{confirmation?.title}</AlertDialogTitle>
           <AlertDialogDescription>{confirmation?.description}</AlertDialogDescription>
         </AlertDialogHeader>

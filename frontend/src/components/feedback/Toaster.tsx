@@ -11,7 +11,7 @@ export function Toaster() {
       {toasts.map((item) => {
         const Icon = item.tone === 'error' ? AlertTriangle : CheckCircle2;
         return (
-          <div key={item.id} className="pointer-events-auto flex w-full max-w-sm animate-in items-start gap-3 rounded-xl border bg-popover p-4 text-sm shadow-card fade-in-0 slide-in-from-bottom-2">
+          <div key={item.id} className="pointer-events-auto flex w-full max-w-sm animate-in items-start gap-3 rounded-xl border border-input bg-popover p-4 text-sm font-medium shadow-overlay fade-in-0 slide-in-from-bottom-2">
             <Icon className={cn('mt-0.5 size-4 shrink-0', item.tone === 'error' ? 'text-destructive' : 'text-success')} />
             <p className="flex-1">{item.message}</p>
             <button type="button" aria-label="Dismiss" onClick={() => dismissToast(item.id)} className="text-muted-foreground hover:text-foreground">

@@ -124,7 +124,7 @@ export function CustomerProfilePage() {
           <CustomerVehicles customerId={customer.id} addLink={addVehicle} />
         </TabsContent>
         <TabsContent value="activity">
-          <Card className="shadow-card"><CardContent><Activity id={customer.id} /></CardContent></Card>
+          <Card><CardContent><Activity id={customer.id} /></CardContent></Card>
         </TabsContent>
       </Tabs>
       <ConfirmDialog confirmation={actions.confirmation} onClose={actions.close} />

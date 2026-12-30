@@ -45,7 +45,7 @@ export function InspectionEditor({ category, value, onChange }: InspectionEditor
     <div className="grid gap-5 xl:grid-cols-3">
       {sections.map((section) => (
         <section key={section.category} className="content-start overflow-hidden rounded-xl border">
-          <h3 className="flex items-center justify-between border-b bg-muted/50 px-4 py-2.5 text-sm font-semibold">
+          <h3 className="flex items-center justify-between border-b bg-table-head px-4 py-2.5 text-sm font-semibold">
             {section.label}
             <span className="text-xs font-normal text-muted-foreground tabular-nums">
               {section.items.filter((item) => entries.get(keyOf(section.category, item))?.result).length}/{section.items.length} checked
@@ -64,7 +64,7 @@ export function InspectionEditor({ category, value, onChange }: InspectionEditor
                       <MessageSquarePlus className="size-4" />
                     </button>
                   </div>
-                  <div role="group" aria-label={item} className="grid grid-cols-3 gap-1 rounded-lg bg-muted/60 p-1">
+                  <div role="group" aria-label={item} className="grid grid-cols-3 gap-1 rounded-lg border bg-muted p-1">
                     {(Object.keys(INSPECTION_RESULTS) as InspectionResult[]).map((result) => {
                       const { label, tone } = INSPECTION_RESULTS[result];
                       const selected = entry?.result === result;

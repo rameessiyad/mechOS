@@ -126,11 +126,11 @@ export function VehicleProfilePage() {
         />
       </div>
 
-      <Card className="shadow-card">
+      <Card className="overflow-hidden pb-0">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2.5 font-display"><History className="size-4 text-highlight" /><h2>Service history</h2></CardTitle>
+          <CardTitle className="flex items-center gap-3"><span className="grid size-8 place-items-center rounded-lg icon-tile"><History className="size-4" /></span><h2>Service history</h2></CardTitle>
         </CardHeader>
-        <CardContent><ServiceHistory id={vehicle.id} /></CardContent>
+        <CardContent className="px-0 sm:px-0"><ServiceHistory id={vehicle.id} /></CardContent>
       </Card>
       <ConfirmDialog confirmation={actions.confirmation} onClose={actions.close} />
     </div>

@@ -55,7 +55,7 @@ export function JobCardPrintPage() {
   const results = new Map(job.inspections.map((i) => [`${i.category}|${i.itemName}`, i]));
 
   return (
-    <div className="min-h-svh bg-muted px-3 py-6 print:min-h-0 print:bg-white print:p-0">
+    <div className="min-h-svh bg-page px-3 py-6 print:min-h-0 print:bg-white print:p-0">
       <div className="mx-auto mb-4 flex max-w-[210mm] justify-between gap-2 print:hidden">
         <Button asChild variant="outline"><Link to={`/job-cards/${job.id}`}><ArrowLeft /> Back to job card</Link></Button>
         <Button onClick={() => window.print()}><Printer /> Print</Button>

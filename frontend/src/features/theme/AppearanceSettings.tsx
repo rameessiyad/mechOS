@@ -13,7 +13,7 @@ export function AppearanceSettings() {
   const { preference, setPreference } = useTheme();
 
   return (
-    <Card className="shadow-card">
+    <Card>
       <CardHeader>
         <CardTitle>Theme</CardTitle>
         <CardDescription>Saved on this device.</CardDescription>
@@ -28,7 +28,7 @@ export function AppearanceSettings() {
               aria-checked={preference === value}
               onClick={() => setPreference(value)}
               className={cn(
-                'flex items-center gap-3 rounded-lg border p-4 text-sm font-medium transition-colors hover:bg-accent',
+                'flex items-center gap-3 rounded-xl border border-input bg-field p-4 text-sm font-medium transition-colors hover:border-ring/50',
                 preference === value && 'border-highlight bg-accent ring-1 ring-highlight',
               )}
             >

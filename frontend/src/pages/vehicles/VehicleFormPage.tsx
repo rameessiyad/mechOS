@@ -32,7 +32,7 @@ export function VehicleFormPage() {
   return (
     <div className="mx-auto grid w-full max-w-3xl gap-6">
       <PageHeader icon={CarFront} title={id ? 'Edit vehicle' : 'Register vehicle'} description={id ? vehicle.data?.registrationNumber : 'Only the owner, registration number and category are required.'} back={back} />
-      <Card className="shadow-card">
+      <Card>
         <CardContent>
           {loading ? (
             <Skeleton className="h-96" />

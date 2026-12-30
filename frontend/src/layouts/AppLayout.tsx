@@ -16,7 +16,7 @@ export function AppLayout() {
       <AppSidebar />
       <SidebarInset className="min-w-0">
         <TopNav onLogout={() => logout.mutate()} loggingOut={logout.isPending} />
-        <div className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
+        <div className="mx-auto w-full max-w-[90rem] flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {logout.isError && (
             <div className="mb-4">
               <Alert tone="error">You are still signed in. Log out failed because the server could not be reached.</Alert>

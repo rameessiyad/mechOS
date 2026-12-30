@@ -10,7 +10,7 @@ export function CategoryIcon({ category, className }: { category: VehicleCategor
 /** The registration number styled like a number plate. */
 export function RegistrationPlate({ value, className }: { value: string; className?: string }) {
   return (
-    <span className={cn('inline-block rounded-md border-2 border-foreground/20 bg-field px-2.5 py-0.5 font-mono text-sm font-semibold tracking-wider whitespace-nowrap', className)}>
+    <span className={cn('inline-block w-fit rounded-md border border-l-[3px] border-input border-l-primary bg-field px-2 py-0.5 font-mono text-[0.8rem] font-semibold tracking-wider whitespace-nowrap', className)}>
       {value}
     </span>
   );

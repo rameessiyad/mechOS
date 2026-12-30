@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ViewToggle } from '@/components/data/ViewToggle';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { formatCalendarDate, formatMoney, formatMoneyCompact } from '@/lib/format';
@@ -36,7 +37,7 @@ function BarChart({ data }: { data: RevenueOverview }) {
 
   return (
     <div className="flex gap-2">
-      <div aria-hidden="true" className="relative h-56 w-12 shrink-0 text-[0.7rem] text-muted-foreground tabular-nums">
+      <div aria-hidden="true" className="relative h-64 w-12 shrink-0 text-[0.7rem] text-muted-foreground tabular-nums">
         {ticks.map((tick) => (
           <span key={tick} className="absolute right-0 translate-y-1/2" style={{ bottom: `${(tick / top) * 100}%` }}>
             {formatMoneyCompact(tick)}
@@ -44,7 +45,7 @@ function BarChart({ data }: { data: RevenueOverview }) {
         ))}
       </div>
       <div className="min-w-0 flex-1">
-        <div className="relative h-56" onPointerLeave={() => setActive(null)}>
+        <div className="relative h-64" onPointerLeave={() => setActive(null)}>
           {ticks.map((tick) => (
             <span key={tick} aria-hidden="true" className={cn('absolute inset-x-0 border-t', tick > 0 && 'border-border/60')} style={{ bottom: `${(tick / top) * 100}%` }} />
           ))}
@@ -58,10 +59,11 @@ function BarChart({ data }: { data: RevenueOverview }) {
                 onPointerEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onBlur={() => setActive(null)}
-                className={cn('flex min-w-0 flex-1 items-end justify-center rounded-t-md px-px outline-none focus-visible:ring-2 focus-visible:ring-ring', active === index && 'bg-accent/60')}
+                className={cn('flex min-w-0 flex-1 items-end justify-center rounded-t-md px-[3px] outline-none focus-visible:ring-2 focus-visible:ring-ring', active === index && 'bg-accent/50')}
               >
                 {point.amountPaise > 0 && (
-                  <span className="w-full max-w-6 rounded-t-[4px] bg-chart-1" style={{ height: `${(point.amountPaise / top) * 100}%`, minHeight: 2 }} />
+                  // The latest period is still running, so it is set apart from the finished ones.
+                  <span className={cn('w-full max-w-7 rounded-t-[4px]', index === count - 1 ? 'bg-chart-2' : 'bg-chart-1')} style={{ height: `${(point.amountPaise / top) * 100}%`, minHeight: 2 }} />
                 )}
               </button>
             ))}
@@ -69,17 +71,17 @@ function BarChart({ data }: { data: RevenueOverview }) {
           {activePoint && active !== null && (
             <div
               role="tooltip"
-              className="pointer-events-none absolute top-0 z-10 rounded-lg border bg-popover px-3 py-2 text-xs whitespace-nowrap shadow-card"
+              className="pointer-events-none absolute top-0 z-10 rounded-xl border border-input bg-popover px-3.5 py-2.5 text-xs whitespace-nowrap shadow-overlay"
               // Anchored by the same fraction it is offset by, so it never leaves the plot.
               style={{ left: `${((active + 0.5) / count) * 100}%`, transform: `translateX(-${((active + 0.5) / count) * 100}%)` }}
             >
-              <p className="font-semibold tabular-nums">{formatMoney(activePoint.amountPaise)}</p>
+              <p className="font-display text-sm font-semibold">{formatMoney(activePoint.amountPaise)}</p>
               <p className="text-muted-foreground">{periodLabel(activePoint, data.range)}</p>
             </div>
           )}
           {data.totalPaise === 0 && (
             <div className="pointer-events-none absolute inset-0 grid place-items-center">
-              <p className="rounded-lg border bg-card px-4 py-2 text-center text-sm text-muted-foreground">
+              <p className="rounded-xl border border-input bg-popover px-4 py-2.5 text-center text-sm text-muted-foreground">
                 {data.available ? 'No payments received in this period.' : 'No payments yet. The payments module is coming soon.'}
               </p>
             </div>
@@ -110,36 +112,23 @@ export function RevenueOverviewCard({ className }: { className?: string }) {
       description="Payments received. Estimates and unpaid invoices are not counted."
       query={query}
       action={
-        <div role="group" aria-label="Revenue period" className="flex rounded-lg bg-muted p-1">
-          {RANGES.map((option) => (
-            <Button
-              key={option.value}
-              size="xs"
-              variant="ghost"
-              aria-pressed={range === option.value}
-              className={cn(range === option.value && 'bg-card shadow-sm')}
-              onClick={() => setRange(option.value)}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </div>
+        <ViewToggle label="Revenue period" value={range} options={RANGES} onChange={setRange} />
       }
     >
       {(data) => {
         // While the next range loads, `data` is still the previous one.
         const meta = RANGES.find((option) => option.value === data.range)!;
         return (
-          <div className={cn('grid gap-4 transition-opacity', query.isPlaceholderData && 'opacity-60')}>
+          <div className={cn('grid gap-6 transition-opacity', query.isPlaceholderData && 'opacity-60')}>
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <dl className="flex gap-8">
+              <dl className="flex flex-wrap gap-x-10 gap-y-3">
                 {[
-                  { label: meta.current, value: data.points.at(-1)!.amountPaise },
-                  { label: meta.span, value: data.totalPaise },
+                  { label: meta.current, value: data.points.at(-1)!.amountPaise, swatch: 'bg-chart-2' },
+                  { label: meta.span, value: data.totalPaise, swatch: 'bg-chart-1' },
                 ].map((figure) => (
                   <div key={figure.label}>
-                    <dt className="text-xs text-muted-foreground">{figure.label}</dt>
-                    <dd className="font-display text-xl font-semibold">{formatMoney(figure.value)}</dd>
+                    <dt className="flex items-center gap-1.5 text-xs text-muted-foreground"><span aria-hidden="true" className={cn('size-2 rounded-[3px]', figure.swatch)} />{figure.label}</dt>
+                    <dd className="mt-1 font-display text-2xl font-bold tracking-tight">{formatMoney(figure.value)}</dd>
                   </div>
                 ))}
               </dl>
@@ -148,7 +137,7 @@ export function RevenueOverviewCard({ className }: { className?: string }) {
               </Button>
             </div>
             {asTable ? (
-              <div className="max-h-64 overflow-auto">
+              <div className="max-h-72 overflow-auto rounded-xl border">
                 <Table>
                   <TableHeader>
                     <TableRow>

@@ -24,18 +24,18 @@ export function JobBoard({ queryString }: { queryString: string }) {
   const byStatus = groupBy(query.data.items, (job) => job.status);
 
   return (
-    <div className="flex gap-3 overflow-x-auto p-3">
+    <div className="flex gap-4 overflow-x-auto p-4">
       {COLUMNS.map((status) => {
         const jobs = byStatus.get(status) ?? [];
         return (
-          <section key={status} aria-label={JOB_STATUS[status].label} className="grid w-68 shrink-0 content-start gap-2 rounded-xl bg-muted/50 p-2">
-            <h2 className="flex items-center gap-2 px-1.5 py-1 text-xs font-semibold tracking-wide uppercase">
+          <section key={status} aria-label={JOB_STATUS[status].label} className="grid w-72 shrink-0 content-start gap-2.5 rounded-xl border bg-muted/60 p-2.5">
+            <h2 className="flex items-center gap-2 px-1.5 py-1 font-sans text-sm font-semibold tracking-normal">
               <span className={cn('size-2 rounded-full', TONE_CLASSES[JOB_STATUS[status].tone].dot)} />
               {JOB_STATUS[status].label}
-              <span className="ml-auto rounded-full bg-card px-2 py-0.5 tabular-nums">{jobs.length}</span>
+              <span className="ml-auto rounded-full bg-accent px-2 py-0.5 text-xs tabular-nums">{jobs.length}</span>
             </h2>
             {jobs.map((job) => (
-              <Link key={job.id} to={`/job-cards/${job.id}`} className="grid gap-2 rounded-lg border bg-card p-3 shadow-card transition hover:-translate-y-0.5 hover:border-highlight/50">
+              <Link key={job.id} to={`/job-cards/${job.id}`} className="grid gap-2 rounded-xl border bg-card p-3.5 shadow-card transition-colors hover:border-primary/60">
                 <span className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold text-muted-foreground">{job.jobCardNumber}</span>
                   <RegistrationPlate value={job.vehicle.registrationNumber} className="text-xs" />

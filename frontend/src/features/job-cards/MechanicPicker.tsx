@@ -33,7 +33,7 @@ export function MechanicPicker({ value, onChange, assigned = [] }: MechanicPicke
             onClick={() => onChange(selected ? value.filter((id) => id !== mechanic.id) : [...value, mechanic.id])}
             className={cn('flex items-center gap-3 rounded-xl border border-input bg-field p-3 text-left text-sm transition-colors hover:border-ring/50', selected && 'border-highlight bg-accent ring-1 ring-highlight')}
           >
-            <span className={cn('grid size-9 shrink-0 place-items-center rounded-full bg-muted text-xs font-semibold', selected && 'bg-primary text-primary-foreground')}>{initials(mechanic.name)}</span>
+            <span className={cn('grid size-9 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold', selected && 'bg-action text-action-foreground')}>{initials(mechanic.name)}</span>
             <span className="min-w-0 flex-1 truncate font-medium">{mechanic.name}</span>
             {selected && <Check className="size-4 text-highlight" />}
           </button>

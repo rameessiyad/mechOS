@@ -21,7 +21,7 @@ export function SelectField<T extends FieldValues>({ control, name, label, optio
   const error = fieldState.error?.message;
 
   return (
-    <div className="grid content-start gap-1.5">
+    <div className="grid content-start gap-2">
       <Label htmlFor={id}>{label}</Label>
       <Select value={(field.value as string) || ''} onValueChange={(value) => field.onChange(value === NONE ? '' : value)}>
         <SelectTrigger id={id} ref={field.ref} onBlur={field.onBlur} aria-invalid={Boolean(error)} className="w-full">
@@ -34,7 +34,7 @@ export function SelectField<T extends FieldValues>({ control, name, label, optio
           ))}
         </SelectContent>
       </Select>
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && <p className="text-xs font-medium text-destructive">{error}</p>}
     </div>
   );
 }

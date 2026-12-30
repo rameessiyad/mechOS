@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Skeleton } from '@/components/ui/skeleton';
 import { usePermissions } from '@/features/auth/permissions';
 import { toOptions } from '@/features/vehicles/types';
+import { addDays, addMonths, localToday, monthGrid, startOfWeek } from '@/lib/calendar-date';
 import { formatCalendarDate } from '@/lib/format';
 import { groupBy } from '@/lib/group-by';
 import { cn } from '@/lib/utils';
@@ -18,27 +19,10 @@ import { APPOINTMENT_STATUS, formatTime, SERVICE_CATEGORY_LABELS, type Appointme
 
 type Mode = 'month' | 'week' | 'day';
 
-// Calendar arithmetic is done on YYYY-MM-DD strings in UTC, so no time zone can shift a day.
-const parse = (date: string) => new Date(`${date}T00:00:00Z`);
-const format = (date: Date) => date.toISOString().slice(0, 10);
-const addDays = (date: string, days: number) => {
-  const next = parse(date);
-  next.setUTCDate(next.getUTCDate() + days);
-  return format(next);
-};
-const addMonths = (date: string, months: number) => {
-  const next = parse(`${date.slice(0, 7)}-01`);
-  next.setUTCMonth(next.getUTCMonth() + months);
-  return format(next);
-};
-/** Weeks start on Monday. */
-const startOfWeek = (date: string) => addDays(date, -((parse(date).getUTCDay() + 6) % 7));
-export const localToday = () => new Intl.DateTimeFormat('en-CA').format(new Date());
-
 function range(mode: Mode, date: string): string[] {
-  const from = mode === 'day' ? date : startOfWeek(mode === 'month' ? `${date.slice(0, 7)}-01` : date);
-  const length = mode === 'day' ? 1 : mode === 'week' ? 7 : 42;
-  return Array.from({ length }, (_, index) => addDays(from, index));
+  if (mode === 'month') return monthGrid(date);
+  if (mode === 'day') return [date];
+  return Array.from({ length: 7 }, (_, index) => addDays(startOfWeek(date), index));
 }
 
 const heading = (mode: Mode, days: string[], date: string) => {
@@ -49,7 +33,7 @@ const heading = (mode: Mode, days: string[], date: string) => {
 
 function AgendaCard({ appointment, compact }: { appointment: Appointment; compact?: boolean }) {
   return (
-    <Link to={`/appointments/${appointment.id}`} className="group relative grid gap-1.5 overflow-hidden rounded-xl border bg-card p-3 pl-4 transition hover:border-highlight/50 hover:shadow-card">
+    <Link to={`/appointments/${appointment.id}`} className="group relative grid gap-1.5 overflow-hidden rounded-xl border bg-card p-3 pl-4 transition-colors hover:border-primary/60 hover:bg-row-hover">
       <span aria-hidden="true" className={cn('absolute inset-y-0 left-0 w-1', TONE_CLASSES[APPOINTMENT_STATUS[appointment.status].tone].dot)} />
       <span className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-sm font-semibold"><Clock className="size-3.5 text-highlight" /> {formatTime(appointment.appointmentTime)}</span>
@@ -120,14 +104,14 @@ export function AppointmentCalendar() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-2 border-b p-3">
+      <div className="flex flex-wrap items-center gap-2.5 border-b p-4">
         <div className="flex items-center gap-1">
           <Button variant="outline" size="icon" aria-label={`Previous ${mode}`} onClick={() => step(-1)}><ChevronLeft /></Button>
           <Button variant="outline" onClick={() => set({ date: undefined })}>Today</Button>
           <Button variant="outline" size="icon" aria-label={`Next ${mode}`} onClick={() => step(1)}><ChevronRight /></Button>
         </div>
         <Input type="date" aria-label="Jump to date" className="w-40" value={date} onChange={(event) => set({ date: event.target.value || undefined })} />
-        <h2 className="mr-auto px-1 text-base font-semibold" aria-live="polite">{heading(mode, days, date)}</h2>
+        <h2 className="mr-auto px-1 text-lg font-semibold" aria-live="polite">{heading(mode, days, date)}</h2>
         {filters.map((filter) => (
           <Select key={filter.key} value={params.get(filter.key) ?? 'all'} onValueChange={(value) => set({ [filter.key]: value === 'all' ? undefined : value })}>
             <SelectTrigger aria-label={filter.label} className="min-w-36"><SelectValue /></SelectTrigger>
@@ -161,7 +145,7 @@ export function AppointmentCalendar() {
         <div className="grid xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="grid grid-cols-7 gap-px bg-border">
             {days.slice(0, 7).map((day) => (
-              <div key={day} className="bg-muted/50 py-2 text-center text-xs font-semibold text-muted-foreground uppercase">{formatCalendarDate(day, { weekday: 'short' })}</div>
+              <div key={day} className="bg-table-head py-2.5 text-center text-xs font-semibold text-muted-foreground">{formatCalendarDate(day, { weekday: 'short' })}</div>
             ))}
             {days.map((day) => {
               const items = byDay.get(day) ?? [];
@@ -173,12 +157,12 @@ export function AppointmentCalendar() {
                   aria-pressed={day === date}
                   aria-label={`${formatCalendarDate(day, { day: 'numeric', month: 'long' })}, ${items.length} booking${items.length === 1 ? '' : 's'}`}
                   onClick={() => set({ date: day })}
-                  className={cn('flex min-h-16 min-w-0 flex-col gap-1 bg-card p-1.5 text-left transition-colors hover:bg-accent/60 sm:min-h-28', outside && 'bg-muted/30 text-muted-foreground', day === date && 'bg-accent ring-2 ring-highlight ring-inset')}
+                  className={cn('flex min-h-16 min-w-0 flex-col gap-1 bg-card p-1.5 text-left transition-colors hover:bg-row-hover sm:min-h-28', outside && 'bg-background text-muted-foreground', day === date && 'bg-accent ring-2 ring-primary ring-inset hover:bg-accent')}
                 >
-                  <span className={cn('grid size-6 place-items-center rounded-full text-xs font-semibold tabular-nums', day === today && 'bg-primary text-primary-foreground')}>{Number(day.slice(8))}</span>
+                  <span className={cn('grid size-6 place-items-center rounded-full text-xs font-semibold tabular-nums', day === today && 'bg-action text-action-foreground')}>{Number(day.slice(8))}</span>
                   <span className="hidden gap-1 sm:grid">
                     {items.slice(0, 3).map((item) => (
-                      <span key={item.id} className={cn('truncate rounded border px-1.5 py-0.5 text-[11px] font-medium', TONE_CLASSES[APPOINTMENT_STATUS[item.status].tone].pill)}>
+                      <span key={item.id} className={cn('truncate rounded-md border px-1.5 py-0.5 text-[11px] font-medium', TONE_CLASSES[APPOINTMENT_STATUS[item.status].tone].pill)}>
                         {item.appointmentTime} {item.customer.name}
                       </span>
                     ))}

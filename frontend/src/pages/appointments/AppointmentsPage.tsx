@@ -26,11 +26,19 @@ function AppointmentList() {
     {
       header: 'Booking',
       sortKey: 'appointmentNumber',
-      cell: (a) => <Link to={`/appointments/${a.id}`} className="font-semibold hover:text-highlight">{a.appointmentNumber}</Link>,
+      cell: (a) => (
+        <span className="grid">
+          <Link to={`/appointments/${a.id}`} className="font-semibold hover:text-highlight">{a.appointmentNumber}</Link>
+          <span className="text-xs text-muted-foreground @2xl:hidden">
+            {formatCalendarDate(a.appointmentDate, { day: 'numeric', month: 'short' })}, {formatTime(a.appointmentTime)}
+          </span>
+        </span>
+      ),
     },
     {
       header: 'Date & time',
       sortKey: 'date',
+      className: 'hidden @2xl:table-cell',
       cell: (a) => (
         <span className="grid">
           <span className="font-medium">{formatCalendarDate(a.appointmentDate, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
@@ -50,6 +58,7 @@ function AppointmentList() {
     },
     {
       header: 'Vehicle',
+      className: 'hidden @min-[53rem]:table-cell',
       cell: (a) =>
         a.vehicle ? (
           <span className="grid justify-items-start gap-1">
@@ -60,8 +69,8 @@ function AppointmentList() {
           <span className="text-muted-foreground">Not selected</span>
         ),
     },
-    { header: 'Service', className: 'hidden lg:table-cell', cell: (a) => SERVICE_CATEGORY_LABELS[a.serviceCategory] },
-    { header: 'Advisor', className: 'hidden xl:table-cell', cell: (a) => a.advisor?.name ?? <span className="text-muted-foreground">—</span> },
+    { header: 'Service', className: 'hidden @5xl:table-cell', cell: (a) => SERVICE_CATEGORY_LABELS[a.serviceCategory] },
+    { header: 'Advisor', className: 'hidden @min-[69rem]:table-cell', cell: (a) => a.advisor?.name ?? <span className="text-muted-foreground">—</span> },
     { header: 'Status', cell: (a) => <AppointmentStatusPill status={a.status} /> },
     {
       header: 'Actions',
@@ -127,7 +136,7 @@ export function AppointmentsPage() {
           </>
         }
       />
-      <Card className="gap-0 overflow-hidden py-0 shadow-card">
+      <Card className="gap-0 overflow-hidden py-0">
         {view === 'calendar' ? <AppointmentCalendar /> : <AppointmentList />}
       </Card>
     </div>

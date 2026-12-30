@@ -20,16 +20,17 @@ export function ActivityFeed({ className }: { className?: string }) {
         items.length === 0 ? (
           <EmptyState icon={History} title="No activity yet" description="New records will show up here." />
         ) : (
-          <ol className="grid gap-4">
-            {items.map((item) => {
+          <ol className="grid">
+            {items.map((item, index) => {
               const Icon = ICONS[item.type];
               return (
-                <li key={item.id} className="flex gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-highlight">
+                <li key={item.id} className="relative flex gap-3.5 pb-5 last:pb-0">
+                  {index < items.length - 1 && <span aria-hidden="true" className="absolute top-11 bottom-1 left-[1.1rem] w-px bg-border" />}
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg icon-tile">
                     <Icon className="size-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-medium">{item.title}</p>
+                    <p className="text-sm font-semibold">{item.title}</p>
                     <p className="truncate text-sm text-muted-foreground">{item.detail}</p>
                     <time dateTime={item.occurredAt} className="text-xs text-muted-foreground">{formatDateTime(item.occurredAt)}</time>
                   </div>

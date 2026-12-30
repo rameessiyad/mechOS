@@ -25,7 +25,7 @@ export function CustomerFormPage() {
         description={id ? query.data?.customerCode : 'A customer code is assigned automatically.'}
         back={back}
       />
-      <Card className="shadow-card">
+      <Card>
         <CardContent>
           {id && !query.data ? (
             query.isError ? <ErrorState error={query.error} onRetry={() => void query.refetch()} /> : <Skeleton className="h-96" />

@@ -5,80 +5,117 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* The only place colours are defined. Components use the semantic tokens below. */
+/*
+ * The only place colours are defined. Components use the semantic tokens below.
+ *
+ * primary    electric blue: accents, focus, borders, chart bars
+ * action     the fill behind white text (buttons, selected chips); a step deeper so the text passes AA
+ * highlight  cyan: links, active and selected states
+ */
 :root {
   color-scheme: light;
   --radius: 0.75rem;
-  --background: #f3f6fa;
-  --foreground: #0f1b2d;
+  --background: #f5f8fd;
+  --foreground: #0b1530;
   --card: #ffffff;
-  --card-foreground: #0f1b2d;
+  --card-foreground: #0b1530;
   --popover: #ffffff;
-  --popover-foreground: #0f1b2d;
-  --primary: #0369a1;
+  --popover-foreground: #0b1530;
+  --primary: #2563eb;
   --primary-foreground: #ffffff;
-  --secondary: #e9eef5;
-  --secondary-foreground: #172438;
-  --muted: #edf1f7;
-  --muted-foreground: #526175;
-  --accent: #e3eef8;
-  --accent-foreground: #0c3b5c;
+  --action: #2563eb;
+  --action-hover: #1d4ed8;
+  --action-foreground: #ffffff;
+  --secondary: #e8eef8;
+  --secondary-foreground: #14213f;
+  --muted: #eff3fa;
+  --muted-foreground: #54627f;
+  --accent: #e8f0fe;
+  --accent-foreground: #12306e;
   --destructive: #c8243b;
-  --success: #0f7a57;
-  --border: #dbe2ec;
-  --input: #c9d3e0;
-  --ring: #0284c7;
-  --highlight: #0891b2;
-  --chart-1: #0891b2;
-  --field: #ffffff;
+  --destructive-solid: #c8243b;
+  --success: #0b7a55;
   --warning: #92580a;
-  --grid: rgb(15 27 45 / 0.055);
-  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -16px rgb(15 27 45 / 0.18);
+  --info: #1d4ed8;
+  --border: #dde5f1;
+  --input: #c8d3e6;
+  --field: #ffffff;
+  --ring: #3b82f6;
+  --highlight: #0a7195;
+  --chart-1: #2563eb;
+  --chart-2: #0a8fb0;
+  --table-head: #f3f7fd;
+  --row-hover: #f3f8ff;
+  --overlay: rgb(11 21 48 / 0.45);
+  --grid: rgb(37 99 235 / 0.06);
+  --card-sheen: none;
+  --page-glow: radial-gradient(56rem 26rem at 85% -12rem, rgb(37 99 235 / 0.08), transparent 70%);
+  --shadow-card: 0 1px 2px rgb(11 21 48 / 0.05), 0 10px 28px -18px rgb(23 52 120 / 0.22);
+  --shadow-overlay: 0 24px 60px -20px rgb(11 21 48 / 0.35);
+  --shadow-action: 0 1px 2px rgb(11 21 48 / 0.12);
+  --shadow-neon: 0 0 0 1px rgb(37 99 235 / 0.16);
   --sidebar: #ffffff;
-  --sidebar-foreground: #44536a;
-  --sidebar-primary: #0369a1;
+  --sidebar-foreground: #47556f;
+  --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #eaf3fb;
-  --sidebar-accent-foreground: #0b4a70;
-  --sidebar-border: #dbe2ec;
-  --sidebar-ring: #0284c7;
+  --sidebar-accent: #f0f5fe;
+  --sidebar-accent-foreground: #0f2a63;
+  --sidebar-border: #e1e8f3;
+  --sidebar-ring: #3b82f6;
 }
 
+/* Deep Midnight Neon: every surface is a navy, never a neutral grey. */
 .dark {
   color-scheme: dark;
-  --background: #080d17;
-  --foreground: #e6edf7;
-  --card: #0f1726;
-  --card-foreground: #e6edf7;
-  --popover: #121c2e;
-  --popover-foreground: #e6edf7;
-  --primary: #22c3e0;
-  --primary-foreground: #04131c;
-  --secondary: #172238;
-  --secondary-foreground: #dbe6f5;
-  --muted: #141e31;
-  --muted-foreground: #92a2ba;
-  --accent: #16263f;
-  --accent-foreground: #d5f3fa;
-  --destructive: #f4667a;
-  --success: #3ecf9a;
-  --border: #1d2940;
-  --input: #2a3955;
-  --ring: #22c3e0;
+  --background: #050816;
+  --foreground: #f1f5ff;
+  --card: #0a1025;
+  --card-foreground: #f1f5ff;
+  --popover: #101a35;
+  --popover-foreground: #f1f5ff;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --action: #2563eb;
+  --action-hover: #2f6bed;
+  --action-foreground: #ffffff;
+  --secondary: #142046;
+  --secondary-foreground: #dfe8ff;
+  --muted: #0e1730;
+  --muted-foreground: #8998b8;
+  --accent: #132350;
+  --accent-foreground: #e4edff;
+  --destructive: #fb7185;
+  --destructive-solid: #e11d48;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --info: #7db0ff;
+  --border: #18284a;
+  --input: #233766;
+  --field: #070c1e;
+  --ring: #3b82f6;
   --highlight: #22d3ee;
-  --chart-1: #1fa9c4;
-  --field: #121b2d;
-  --warning: #e9b44c;
-  --grid: rgb(148 180 220 / 0.06);
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -20px rgb(0 0 0 / 0.8);
-  --sidebar: #0b1220;
-  --sidebar-foreground: #a3b2c9;
-  --sidebar-primary: #22c3e0;
-  --sidebar-primary-foreground: #04131c;
-  --sidebar-accent: #13213a;
-  --sidebar-accent-foreground: #e6f8fc;
-  --sidebar-border: #172237;
-  --sidebar-ring: #22c3e0;
+  --chart-1: #3b82f6;
+  --chart-2: #22d3ee;
+  --table-head: #0d1633;
+  --row-hover: #0e1938;
+  --overlay: rgb(2 4 14 / 0.72);
+  --grid: rgb(59 130 246 / 0.08);
+  --card-sheen: linear-gradient(180deg, rgb(59 130 246 / 0.06), transparent 9rem);
+  --page-glow:
+    radial-gradient(60rem 30rem at 85% -14rem, rgb(37 99 235 / 0.2), transparent 70%),
+    radial-gradient(40rem 22rem at 10% -14rem, rgb(34 211 238 / 0.07), transparent 70%);
+  --shadow-card: 0 1px 0 rgb(125 176 255 / 0.05) inset, 0 18px 40px -26px rgb(0 0 0 / 0.9);
+  --shadow-overlay: 0 0 0 1px rgb(59 130 246 / 0.08), 0 28px 70px -20px rgb(0 0 0 / 0.85);
+  --shadow-action: 0 1px 0 rgb(255 255 255 / 0.14) inset, 0 6px 18px -10px rgb(59 130 246 / 0.9);
+  --shadow-neon: 0 0 0 1px rgb(34 211 238 / 0.22), 0 0 22px -8px rgb(34 211 238 / 0.5);
+  --sidebar: #070b1b;
+  --sidebar-foreground: #93a3c4;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0f1a38;
+  --sidebar-accent-foreground: #f1f5ff;
+  --sidebar-border: #132040;
+  --sidebar-ring: #3b82f6;
 }
 
 @theme inline {
@@ -96,6 +133,9 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-foreground: var(--action-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -103,12 +143,18 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
+  --color-destructive-solid: var(--destructive-solid);
   --color-success: var(--success);
+  --color-info: var(--info);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
   --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-table-head: var(--table-head);
+  --color-row-hover: var(--row-hover);
+  --color-overlay: var(--overlay);
   --color-field: var(--field);
   --color-warning: var(--warning);
   --color-sidebar: var(--sidebar);
@@ -120,6 +166,9 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --shadow-card: var(--shadow-card);
+  --shadow-overlay: var(--shadow-overlay);
+  --shadow-action: var(--shadow-action);
+  --shadow-neon: var(--shadow-neon);
 }
 
 @layer base {
@@ -135,8 +184,19 @@
   body {
     font-feature-settings: "cv11", "ss01";
   }
-  input[type="date"] {
-    color-scheme: inherit;
+  * {
+    scrollbar-color: var(--input) transparent;
+    scrollbar-width: thin;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 35%, transparent);
+  }
+  /* For any native control a future screen uses. */
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--action);
   }
   button:not(:disabled), [role="menuitem"] {
     cursor: pointer;
@@ -146,6 +206,44 @@
 /* TextField has its own reveal button; hide the one Edge adds. */
 input::-ms-reveal {
   display: none;
+}
+
+/* PickerInput opens the app's own calendar, which follows the theme; the browser's does not. */
+input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Browsers paint autofilled inputs their own colour; keep them on the field surface. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  box-shadow: 0 0 0 100px var(--field) inset;
+}
+
+/* Soft blue light behind the top of each page. */
+@utility bg-page {
+  background-color: var(--background);
+  background-image: var(--page-glow);
+  background-repeat: no-repeat;
+}
+
+/* The standard panel: card colour plus, in the dark theme, a faint blue sheen from the top. */
+@utility surface {
+  background-color: var(--card);
+  background-image: var(--card-sheen);
+}
+
+/* Tinted square or circle that carries an icon. Set --tile to change its hue. */
+@utility icon-tile {
+  color: var(--tile, var(--highlight));
+  background-image: linear-gradient(135deg, color-mix(in oklab, var(--tile, var(--primary)) 20%, transparent), color-mix(in oklab, var(--tile, var(--highlight)) 9%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tile, var(--primary)) 26%, transparent);
 }
 
 /* Blueprint grid used behind headers and the sign-in panel. */
@@ -168,9 +266,10 @@ input::-ms-reveal {
     size: A4;
     margin: 12mm;
   }
-  :root,
-  .dark {
-    color-scheme: light;
+  /* !important outranks the pre-paint page colour in index.html. */
+  html {
+    color-scheme: light !important;
+    background: #fff !important;
   }
   body {
     background: #fff;
