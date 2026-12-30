@@ -1,0 +1,75 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  SERVICE_ADVISOR
+  MECHANIC
+  ACCOUNTANT
+  INVENTORY_MANAGER
+}
+
+/// A single workshop per installation. The unique `singleton` column makes the database
+/// reject a second row, so two concurrent setup requests cannot both succeed.
+model Workshop {
+  id        String   @id @default(uuid()) @db.Uuid
+  singleton Boolean  @unique @default(true)
+  name      String   @db.VarChar(120)
+  phone     String   @db.VarChar(20)
+  email     String   @db.VarChar(254)
+  address   String   @db.VarChar(300)
+  city      String   @db.VarChar(80)
+  state     String   @db.VarChar(80)
+  pincode   String   @db.VarChar(10)
+  gstNumber String?  @map("gst_number") @db.VarChar(15)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  users User[]
+
+  @@map("workshops")
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  workshopId   String   @map("workshop_id") @db.Uuid
+  name         String   @db.VarChar(80)
+  /// Always stored lower-cased.
+  email        String   @unique @db.VarChar(254)
+  passwordHash String   @map("password_hash")
+  role         UserRole
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  workshop      Workshop       @relation(fields: [workshopId], references: [id], onDelete: Restrict)
+  refreshTokens RefreshToken[]
+
+  @@index([workshopId])
+  @@index([role])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.Char(64)
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}

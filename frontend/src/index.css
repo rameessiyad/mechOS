@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/sora";
+
+@custom-variant dark (&:is(.dark *));
+
+/* The only place colours are defined. Components use the semantic tokens below. */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #f3f6fa;
+  --foreground: #0f1b2d;
+  --card: #ffffff;
+  --card-foreground: #0f1b2d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b2d;
+  --primary: #0369a1;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eef5;
+  --secondary-foreground: #172438;
+  --muted: #edf1f7;
+  --muted-foreground: #526175;
+  --accent: #e3eef8;
+  --accent-foreground: #0c3b5c;
+  --destructive: #c8243b;
+  --success: #0f7a57;
+  --border: #dbe2ec;
+  --input: #c9d3e0;
+  --ring: #0284c7;
+  --highlight: #0891b2;
+  --grid: rgb(15 27 45 / 0.055);
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -16px rgb(15 27 45 / 0.18);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #44536a;
+  --sidebar-primary: #0369a1;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eaf3fb;
+  --sidebar-accent-foreground: #0b4a70;
+  --sidebar-border: #dbe2ec;
+  --sidebar-ring: #0284c7;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #080d17;
+  --foreground: #e6edf7;
+  --card: #0f1726;
+  --card-foreground: #e6edf7;
+  --popover: #121c2e;
+  --popover-foreground: #e6edf7;
+  --primary: #22c3e0;
+  --primary-foreground: #04131c;
+  --secondary: #172238;
+  --secondary-foreground: #dbe6f5;
+  --muted: #141e31;
+  --muted-foreground: #92a2ba;
+  --accent: #16263f;
+  --accent-foreground: #d5f3fa;
+  --destructive: #f4667a;
+  --success: #3ecf9a;
+  --border: #1d2940;
+  --input: #2a3955;
+  --ring: #22c3e0;
+  --highlight: #22d3ee;
+  --grid: rgb(148 180 220 / 0.06);
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -20px rgb(0 0 0 / 0.8);
+  --sidebar: #0b1220;
+  --sidebar-foreground: #a3b2c9;
+  --sidebar-primary: #22c3e0;
+  --sidebar-primary-foreground: #04131c;
+  --sidebar-accent: #13213a;
+  --sidebar-accent-foreground: #e6f8fc;
+  --sidebar-border: #172237;
+  --sidebar-ring: #22c3e0;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora Variable", "Inter Variable", ui-sans-serif, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-highlight: var(--highlight);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  button:not(:disabled), [role="menuitem"] {
+    cursor: pointer;
+  }
+}
+
+/* TextField has its own reveal button; hide the one Edge adds. */
+input::-ms-reveal {
+  display: none;
+}
+
+/* Blueprint grid used behind headers and the sign-in panel. */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
