@@ -7,6 +7,7 @@ import { SecurityModule } from './auth/security.module.js';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
 import { RolesGuard } from './common/guards/roles.guard.js';
 import { validateEnv } from './config/env.js';
+import { DashboardModule } from './dashboard/dashboard.module.js';
 import { HealthController } from './health/health.controller.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UsersModule } from './users/users.module.js';
@@ -21,6 +22,7 @@ import { WorkshopModule } from './workshop/workshop.module.js';
     AuthModule,
     UsersModule,
     WorkshopModule,
+    DashboardModule,
   ],
   controllers: [HealthController],
   providers: [

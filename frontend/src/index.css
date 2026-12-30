@@ -29,6 +29,7 @@
   --input: #c9d3e0;
   --ring: #0284c7;
   --highlight: #0891b2;
+  --chart-1: #0891b2;
   --grid: rgb(15 27 45 / 0.055);
   --shadow-card: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -16px rgb(15 27 45 / 0.18);
   --sidebar: #ffffff;
@@ -63,6 +64,7 @@
   --input: #2a3955;
   --ring: #22c3e0;
   --highlight: #22d3ee;
+  --chart-1: #1fa9c4;
   --grid: rgb(148 180 220 / 0.06);
   --shadow-card: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -20px rgb(0 0 0 / 0.8);
   --sidebar: #0b1220;
@@ -102,6 +104,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-highlight: var(--highlight);
+  --color-chart-1: var(--chart-1);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);

@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCurrentUser } from '@/features/auth/session';
 import { getErrorMessage } from '@/lib/api-client';
+import { formatDateTime } from '@/lib/format';
 import { workshopSchema } from '@/lib/validation';
 import { useUpdateWorkshop, useWorkshop, type Workshop } from './api';
 
@@ -31,15 +32,23 @@ function WorkshopForm({ workshop }: { workshop: Workshop }) {
       {update.isError && <Alert tone="error">{getErrorMessage(update.error)}</Alert>}
       {update.isSuccess && !formState.isDirty && <Alert tone="success">Workshop profile saved.</Alert>}
       {!canEdit && <p className="text-sm text-muted-foreground">Only an owner or administrator can change these details.</p>}
-      <fieldset disabled={!canEdit}>
+      <fieldset disabled={!canEdit || update.isPending}>
         <WorkshopFields field={(name) => register(name)} errors={formState.errors} />
       </fieldset>
-      {canEdit && (
-        <Button type="submit" className="justify-self-end" disabled={!formState.isDirty || update.isPending}>
-          {update.isPending && <Spinner />}
-          Save changes
-        </Button>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs text-muted-foreground">Last updated {formatDateTime(workshop.updatedAt)}</p>
+        {canEdit && (
+          <div className="ml-auto flex gap-2">
+            <Button type="button" variant="ghost" disabled={!formState.isDirty || update.isPending} onClick={() => reset()}>
+              Discard
+            </Button>
+            <Button type="submit" disabled={!formState.isDirty || update.isPending}>
+              {update.isPending && <Spinner />}
+              {update.isPending ? 'Saving…' : 'Save changes'}
+            </Button>
+          </div>
+        )}
+      </div>
     </form>
   );
 }

@@ -2,7 +2,7 @@
 
 Workshop management system for car and bike workshops.
 
-**Phase 01** provides the foundation: authentication, database, application layout, light and dark themes, dashboard shell and settings. Business modules (customers, job cards, inventory, billing and so on) are navigation placeholders for later phases.
+**Phase 01** provides the foundation: authentication, database, application layout and light and dark themes. **Phase 02** adds the data-driven dashboard and completes workshop settings. Business modules (customers, job cards, inventory, billing and so on) are navigation placeholders for later phases.
 
 ## Stack
 
@@ -24,6 +24,7 @@ backend/
     auth/              setup, login, refresh, logout, tokens, password hashing
     users/             own profile and password
     workshop/          workshop profile
+    dashboard/         summary, revenue, activity, appointments, job cards
     health/            database health check
     common/            guards, decorators, error filter, validation
     config/            environment validation
@@ -53,6 +54,7 @@ Copy `backend/.env.example` to `backend/.env` and fill it in.
 | `JWT_ACCESS_SECRET` | yes | At least 32 random characters |
 | `CORS_ORIGINS` | no | Allowed frontend origins, comma separated. Default `http://localhost:5173` |
 | `PORT` | no | Default `3000` |
+| `WORKSHOP_TIMEZONE` | no | Time zone for "today", "this week" and "this month". Default `Asia/Kolkata` |
 | `NODE_ENV` | no | `production` turns on the `Secure` cookie flag |
 | `JWT_ACCESS_TTL` | no | Seconds, default `900` |
 | `REFRESH_TOKEN_TTL_DAYS` | no | Default `7` |
@@ -134,6 +136,15 @@ All routes are under `/api/v1`.
 | POST | `/users/me/password` | signed in |
 | GET | `/workshop` | signed in |
 | PUT | `/workshop` | owner, admin |
+| GET | `/dashboard/summary` | signed in |
+| GET | `/dashboard/revenue?range=daily\|weekly\|monthly` | signed in |
+| GET | `/dashboard/activity?limit=1..20` | signed in |
+| GET | `/dashboard/upcoming-appointments?limit=1..20` | signed in |
+| GET | `/dashboard/recent-job-cards?limit=1..20` | signed in |
+
+## Dashboard data
+
+No appointment, job card or payment tables exist yet, so those figures are zero and marked `available: false`. Each later module supplies its data by implementing its method in `backend/src/dashboard/dashboard-data.source.ts`, filtered by workshop. Money is returned as integer paise. Revenue counts received payments only.
 
 ## Production notes
 
@@ -141,7 +152,7 @@ Run `npm run build` in each app, start the API with `npm start`, and serve `fron
 
 ## Not yet included
 
-- Business modules and dashboard figures
+- Business modules, so dashboard business figures stay at zero until they exist
 - Staff account management (only the owner account can be created)
 - Forgotten-password recovery
 - Notifications

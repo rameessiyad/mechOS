@@ -4,6 +4,7 @@ import {
   IsInt,
   IsNotEmpty,
   IsString,
+  IsTimeZone,
   Max,
   Min,
   MinLength,
@@ -40,6 +41,10 @@ export class Env {
   @Min(1)
   @Max(90)
   REFRESH_TOKEN_TTL_DAYS: number = 7;
+
+  /** IANA zone used to decide what "today", "this week" and "this month" mean. */
+  @IsTimeZone()
+  WORKSHOP_TIMEZONE: string = 'Asia/Kolkata';
 
   @IsIn(['strict', 'lax', 'none'])
   COOKIE_SAME_SITE: 'strict' | 'lax' | 'none' = 'strict';
